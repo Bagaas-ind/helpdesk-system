@@ -14,7 +14,7 @@ class ReportService
     public function summary(CarbonInterface $from, CarbonInterface $to, int $tenantId): array
     {
         $base = fn () => Ticket::query()
-            ->whereHas('reporter', fn ($q) => $q->where('tenant_id', $tenantId))
+            ->where('tickets.tenant_id', $tenantId)
             ->whereBetween('tickets.created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
 
         $byStatus = $base()->select('status', DB::raw('count(*) as c'))->groupBy('status')->pluck('c', 'status')->all();
