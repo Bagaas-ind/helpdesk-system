@@ -3,6 +3,7 @@
 namespace Tests;
 
 use App\Models\Setting;
+use App\Models\Tenant;
 use App\Models\Ticket;
 use App\Models\TicketCategory;
 use App\Models\User;
@@ -11,24 +12,32 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
+    protected int $tenantId;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->tenantId = Tenant::factory()->create()->id;
+    }
+
     protected function admin(array $attrs = []): User
     {
-        return User::factory()->admin()->create($attrs);
+        return User::factory()->admin()->create(array_merge(['tenant_id' => $this->tenantId], $attrs));
     }
 
     protected function technician(array $attrs = []): User
     {
-        return User::factory()->technician()->create($attrs);
+        return User::factory()->technician()->create(array_merge(['tenant_id' => $this->tenantId], $attrs));
     }
 
     protected function employee(array $attrs = []): User
     {
-        return User::factory()->employee()->create($attrs);
+        return User::factory()->employee()->create(array_merge(['tenant_id' => $this->tenantId], $attrs));
     }
 
     protected function category(): TicketCategory
     {
-        return TicketCategory::factory()->create();
+        return TicketCategory::factory()->create(['tenant_id' => $this->tenantId]);
     }
 
     /** Creates a ticket through the real workflow (reference, history, audit all produced). */
