@@ -1,0 +1,21 @@
+/.phpunit.cache
+/.idea
+/.vscode
+/.env
+/.env.backup
+/.env.production
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/private/*
+/storage/logs/*.log
+/vendor
+.phpunit.result.cache
+.DS_Store
+Thumbs.db
+
+# Local backup files
+*.backup
