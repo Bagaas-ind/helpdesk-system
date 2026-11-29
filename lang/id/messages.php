@@ -33,6 +33,7 @@ return [
         'registration_closed' => 'Pendaftaran saat ini ditutup.',
         'domain_not_allowed' => 'Hanya alamat email berakhiran @:domain yang dapat mendaftar.',
         'google_failed' => 'Masuk dengan Google gagal. Silakan coba lagi.', 'google_unverified' => 'Alamat email Google Anda belum terverifikasi.',
+        'google_workspace_required' => 'Akun Google ini belum terhubung ke workspace. Daftarkan perusahaan atau gunakan undangan workspace.',
     ],
     'otp' => [
         'title' => 'Verifikasi email Anda', 'subtitle' => 'Kami mengirim kode 6 digit ke :email. Masukkan kode di bawah untuk mengaktifkan akun Anda.',
