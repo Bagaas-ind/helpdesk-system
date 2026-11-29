@@ -71,7 +71,7 @@ class TicketPolicy
 
     public function startWork(User $user, Ticket $ticket): bool
     {
-        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isTechnician() && $ticket->assigned_to_id === $user->id && $ticket->status === TicketStatus::REOPENED;
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isTechnician() && $ticket->assigned_to_id === $user->id && in_array($ticket->status, [TicketStatus::ASSIGNED, TicketStatus::REOPENED], true);
     }
 
     public function resolve(User $user, Ticket $ticket): bool
