@@ -32,8 +32,8 @@ Route::post('/locale', [LocaleController::class, 'update'])->name('locale')->mid
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:20,1'); // + per-account limiter in LoginRequest
-    Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1');
+    Route::get('/register', fn () => redirect()->route('trial'))->name('register');
+    Route::post('/register', fn () => redirect()->route('trial'))->middleware('throttle:6,1');
 
     Route::get('/forgot-password', [PasswordResetController::class, 'request'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'email'])->middleware('throttle:5,1')->name('password.email');
