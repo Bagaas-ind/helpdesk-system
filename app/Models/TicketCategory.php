@@ -13,6 +13,7 @@ class TicketCategory extends Model
     protected $fillable = [
         'name',
         'slug',
+        'tenant_id',
         'is_active',
     ];
 
