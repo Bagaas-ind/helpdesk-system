@@ -18,13 +18,14 @@ class InvitationService
     public function invite(User $admin, string $email, ?string $name): TechnicianInvitation
     {
         $email = Str::lower(trim($email));
+        if (! $admin->tenant_id) { abort(403); }
         if (User::where('email', $email)->exists()) {
             throw ValidationException::withMessages(['email' => __('messages.invitations.email_exists')]);
         }
 
         return DB::transaction(function () use ($admin, $email, $name) {
             // Revoke any older pending invitation for the same address.
-            TechnicianInvitation::where('email', $email)->whereNull('accepted_at')->whereNull('revoked_at')->update(['revoked_at' => now()]);
+            TechnicianInvitation::where('tenant_id', $admin->tenant_id)->where('email', $email)->whereNull('accepted_at')->whereNull('revoked_at')->update(['revoked_at' => now()]);
 
             return $this->create($admin, $email, $name);
         });
@@ -32,6 +33,8 @@ class InvitationService
 
     public function resend(User $admin, TechnicianInvitation $invitation): TechnicianInvitation
     {
+        if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
+        if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
         if ($invitation->accepted_at !== null) {
             throw ValidationException::withMessages(['invitation' => __('messages.invitations.already_accepted')]);
         }
@@ -65,7 +68,7 @@ class InvitationService
             }
 
             $user = new User(['name' => $name, 'email' => $invitation->email, 'password' => $password, 'locale' => app()->getLocale()]);
-            $user->forceFill(['role' => UserRole::TECHNICIAN, 'is_active' => true, 'email_verified_at' => now()])->save();
+            $user->forceFill(['tenant_id' => $invitation->tenant_id, 'role' => UserRole::TECHNICIAN, 'is_active' => true, 'email_verified_at' => now()])->save();
             $invitation->forceFill(['accepted_at' => now()])->save();
             $this->audit->log('invitation.accepted', $user, $invitation, ['email' => $invitation->email]);
 
@@ -88,6 +91,7 @@ class InvitationService
             'name' => $name,
             'token_hash' => TechnicianInvitation::hashToken($token),
             'invited_by_id' => $admin->id,
+            'tenant_id' => $admin->tenant_id,
             'expires_at' => now()->addHours((int) config('helpdesk.invitation_ttl_hours')),
         ]);
         $invitation->save();
