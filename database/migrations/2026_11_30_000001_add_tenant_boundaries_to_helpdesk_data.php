@@ -30,22 +30,34 @@ return new class extends Migration
             });
         }
 
-        // Backfill tickets from their reporter's existing workspace. Unresolvable legacy
-        // records remain tenant-less and are intentionally invisible to workspace users.
+        // Backfill tickets from their reporter's existing workspace. Chunked updates
+        // work on both MySQL and SQLite and avoid dialect-specific joined UPDATE syntax.
         if (Schema::hasTable('tickets') && Schema::hasColumn('tickets', 'tenant_id')) {
-            DB::table('tickets')
-                ->join('users', 'users.id', '=', 'tickets.user_id')
-                ->whereNull('tickets.tenant_id')
-                ->whereNotNull('users.tenant_id')
-                ->update(['tickets.tenant_id' => DB::raw('users.tenant_id')]);
+            DB::table('tickets')->whereNull('tenant_id')->orderBy('id')->chunkById(500, function ($tickets) {
+                $tenantByUser = DB::table('users')->whereIn('id', $tickets->pluck('user_id')->unique())
+                    ->pluck('tenant_id', 'id');
+
+                foreach ($tickets as $ticket) {
+                    $tenantId = $tenantByUser->get($ticket->user_id);
+                    if ($tenantId) {
+                        DB::table('tickets')->where('id', $ticket->id)->update(['tenant_id' => $tenantId]);
+                    }
+                }
+            });
         }
 
         if (Schema::hasTable('technician_invitations') && Schema::hasColumn('technician_invitations', 'tenant_id')) {
-            DB::table('technician_invitations')
-                ->join('users', 'users.id', '=', 'technician_invitations.invited_by_id')
-                ->whereNull('technician_invitations.tenant_id')
-                ->whereNotNull('users.tenant_id')
-                ->update(['technician_invitations.tenant_id' => DB::raw('users.tenant_id')]);
+            DB::table('technician_invitations')->whereNull('tenant_id')->orderBy('id')->chunkById(500, function ($invitations) {
+                $tenantByInviter = DB::table('users')->whereIn('id', $invitations->pluck('invited_by_id')->unique())
+                    ->pluck('tenant_id', 'id');
+
+                foreach ($invitations as $invitation) {
+                    $tenantId = $tenantByInviter->get($invitation->invited_by_id);
+                    if ($tenantId) {
+                        DB::table('technician_invitations')->where('id', $invitation->id)->update(['tenant_id' => $tenantId]);
+                    }
+                }
+            });
         }
 
         // Categories were previously global. Split each category into one row per
