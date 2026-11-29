@@ -40,6 +40,21 @@ class TenantIsolationTest extends TestCase
         $this->assertSame(1, $summary['total']);
     }
 
+    public function test_assignment_waits_for_technician_to_start_work(): void
+    {
+        $employee = $this->employee();
+        $technician = $this->technician();
+        $ticket = $this->makeTicket($employee);
+
+        app(TicketWorkflowService::class)->assign($ticket, $technician, $this->admin());
+
+        $this->assertSame('assigned', $ticket->fresh()->status->value);
+
+        app(TicketWorkflowService::class)->startWork($ticket->fresh(), $technician);
+
+        $this->assertSame('in_progress', $ticket->fresh()->status->value);
+    }
+
     public function test_admin_cannot_open_another_workspace_ticket(): void
     {
         $adminA = $this->admin();
