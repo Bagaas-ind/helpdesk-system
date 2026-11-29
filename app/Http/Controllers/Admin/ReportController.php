@@ -30,7 +30,7 @@ class ReportController extends Controller
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Reference', 'Subject', 'Category', 'Priority', 'Status', 'Reporter', 'Technician', 'Created', 'Resolved', 'Closed', 'Reopen count']);
             Ticket::with(['reporter:id,name', 'technician:id,name', 'category:id,name'])
-                ->whereHas('reporter', fn ($q) => $q->where('tenant_id', (int) auth()->user()->tenant_id))
+                ->where('tenant_id', (int) auth()->user()->tenant_id)
                 ->whereBetween('created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()])->orderBy('id')
                 ->chunk(500, function ($tickets) use ($out) {
                     foreach ($tickets as $t) {
