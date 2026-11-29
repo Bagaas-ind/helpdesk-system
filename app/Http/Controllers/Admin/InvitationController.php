@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Enums\UserRole;
 use App\Http\Requests\Admin\InviteTechnicianRequest;
 use App\Models\TechnicianInvitation;
 use App\Services\InvitationService;
