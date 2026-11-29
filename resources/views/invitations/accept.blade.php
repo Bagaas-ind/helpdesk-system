@@ -2,7 +2,7 @@
 @section('title', __('messages.invitations.accept_title'))
 @section('content')
 <h1 class="h4 fw-bold text-navy">{{ __('messages.invitations.accept_title') }}</h1>
-<p class="text-muted-2 mb-4">{{ __('messages.invitations.accept_subtitle', ['email' => $invitation->email]) }}</p>
+<p class="text-muted-2 mb-4">{{ __('messages.invitations.accept_subtitle', ['email' => $invitation->email, 'role' => __('messages.roles.'.$invitation->role)]) }}</p>
 <form method="POST" action="{{ route('invitations.accept', $token) }}" novalidate>
     @csrf
     <div class="mb-3">
