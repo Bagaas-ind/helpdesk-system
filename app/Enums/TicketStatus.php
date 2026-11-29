@@ -20,7 +20,7 @@ enum TicketStatus: string
             self::IN_PROGRESS => [self::RESOLVED],
             self::RESOLVED => [self::CLOSED, self::REOPENED],
             self::CLOSED => [self::REOPENED],
-            self::REOPENED => [self::IN_PROGRESS],
+            self::REOPENED => [self::ASSIGNED, self::IN_PROGRESS],
         };
     }
 
