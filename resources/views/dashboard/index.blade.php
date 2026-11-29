@@ -17,6 +17,7 @@
         $cards = [
             ['total', 'bi-ticket-detailed', __('messages.dashboard.total')],
             ['open', 'bi-inbox', __('messages.dashboard.open')],
+            ['assigned', 'bi-person-check', __('messages.statuses.assigned')],
             ['in_progress', 'bi-gear-wide-connected', __('messages.statuses.in_progress')],
             ['resolved', 'bi-check2-circle', __('messages.statuses.resolved')],
             ['closed', 'bi-archive', __('messages.statuses.closed')],
