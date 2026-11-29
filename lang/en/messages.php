@@ -33,6 +33,7 @@ return [
         'registration_closed' => 'Registration is currently closed.',
         'domain_not_allowed' => 'Only email addresses ending in @:domain may register.',
         'google_failed' => 'Google sign-in failed. Please try again.', 'google_unverified' => 'Your Google email address is not verified.',
+        'google_workspace_required' => 'This Google account is not linked to a workspace. Register a company or use a workspace invitation.',
     ],
     'otp' => [
         'title' => 'Verify your email', 'subtitle' => 'We sent a 6-digit code to :email. Enter it below to activate your account.',
