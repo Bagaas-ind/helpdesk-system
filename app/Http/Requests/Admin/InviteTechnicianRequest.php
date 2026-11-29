@@ -15,6 +15,7 @@ class InviteTechnicianRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email:rfc', 'max:255'],
+            'role' => ['required', Rule::in(['employee', 'technician'])],
             'name' => ['nullable', 'string', 'max:120'],
         ];
     }
