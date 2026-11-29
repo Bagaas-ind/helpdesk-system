@@ -25,8 +25,8 @@ class ReportService
 
         $workload = User::query()->where('tenant_id', $tenantId)->where('role', UserRole::TECHNICIAN->value)
             ->withCount([
-                'assignedTickets as active_count' => fn ($q) => $q->whereIn('status', array_map(fn ($s) => $s->value, TicketStatus::active())),
-                'assignedTickets as resolved_count' => fn ($q) => $q->whereIn('status', ['resolved', 'closed'])->whereBetween('resolved_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]),
+                'assignedTickets as active_count' => fn ($q) => $q->where('tenant_id', $tenantId)->whereIn('status', array_map(fn ($s) => $s->value, TicketStatus::active())),
+                'assignedTickets as resolved_count' => fn ($q) => $q->where('tenant_id', $tenantId)->whereIn('status', ['resolved', 'closed'])->whereBetween('resolved_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]),
             ])->orderBy('name')->get(['id', 'name', 'is_active']);
 
         $resolved = $base()->whereNotNull('resolved_at')->get(['created_at', 'resolved_at']);
