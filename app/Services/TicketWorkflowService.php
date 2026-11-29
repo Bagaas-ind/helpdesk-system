@@ -93,7 +93,7 @@ class TicketWorkflowService
         return $ticket;
     }
 
-    /** Admin assigns (or re-assigns) a technician. OPEN/REOPENED -> IN_PROGRESS; IN_PROGRESS just changes assignee. */
+    /** Admin assigns (or re-assigns) a technician. OPEN/REOPENED -> ASSIGNED; IN_PROGRESS just changes assignee. */
     public function assign(Ticket $ticket, User $technician, User $actor): Ticket
     {
         $actor = $this->freshActor($actor);
@@ -116,13 +116,14 @@ class TicketWorkflowService
             $previous = $t->assigned_to_id;
 
             $t->forceFill(['assigned_to_id' => $technician->id, 'assigned_at' => now()]);
-            if ($from !== TicketStatus::IN_PROGRESS) {
-                $this->applyStatus($t, TicketStatus::IN_PROGRESS);
+            $to = $from === TicketStatus::IN_PROGRESS ? TicketStatus::IN_PROGRESS : TicketStatus::ASSIGNED;
+            if ($from !== $to) {
+                $this->applyStatus($t, $to);
             }
             $this->persist($t);
 
-            if ($from !== TicketStatus::IN_PROGRESS) {
-                $this->history($t, $actor, $from, TicketStatus::IN_PROGRESS, null);
+            if ($from !== $to) {
+                $this->history($t, $actor, $from, $to, null);
             }
             $this->activity($t, $actor, 'ticket.assigned', ['technician_id' => $technician->id, 'previous_technician_id' => $previous]);
             $this->audit->log('ticket.assigned', $actor, $t, ['technician_id' => $technician->id, 'previous_technician_id' => $previous]);
