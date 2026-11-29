@@ -126,6 +126,6 @@ return [
     'mail' => [
         'hello' => 'Halo :name,', 'otp_subject' => 'Kode verifikasi email :app', 'otp_intro' => 'Gunakan kode ini untuk memverifikasi alamat email Anda:', 'otp_expiry' => 'Kode kedaluwarsa dalam :minutes menit.', 'otp_ignore' => 'Jika Anda tidak membuat akun, abaikan email ini.',
         'reset_subject' => 'Atur ulang kata sandi :app', 'reset_intro' => 'Kami menerima permintaan untuk mengatur ulang kata sandi Anda.', 'reset_action' => 'Atur ulang kata sandi', 'reset_expiry' => 'Tautan ini kedaluwarsa dalam :minutes menit.', 'reset_ignore' => 'Jika Anda tidak memintanya, tidak perlu tindakan apa pun.',
-        'invite_subject' => 'Anda diundang bergabung di :app sebagai teknisi', 'invite_intro' => ':inviter mengundang Anda bergabung di :app.', 'invite_action' => 'Terima undangan', 'invite_role' => 'Peran Anda: :role.', 'invite_expiry' => 'Tautan ini kedaluwarsa pada :date dan hanya dapat dipakai sekali.', 'invite_ignore' => 'Jika Anda tidak mengharapkannya, abaikan email ini.',
+        'invite_subject' => 'Anda diundang bergabung di :app', 'invite_intro' => ':inviter mengundang Anda bergabung di :app.', 'invite_action' => 'Terima undangan', 'invite_role' => 'Peran Anda: :role.', 'invite_expiry' => 'Tautan ini kedaluwarsa pada :date dan hanya dapat dipakai sekali.', 'invite_ignore' => 'Jika Anda tidak mengharapkannya, abaikan email ini.',
     ],
 ];
