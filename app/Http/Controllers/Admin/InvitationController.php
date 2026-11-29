@@ -21,7 +21,7 @@ class InvitationController extends Controller
     public function store(InviteTechnicianRequest $request, InvitationService $service): RedirectResponse
     {
         try {
-            $service->invite($request->user(), $request->validated('email'), $request->validated('name'));
+            $service->invite($request->user(), $request->validated('email'), $request->validated('name'), UserRole::from($request->validated('role')));
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
         } catch (Throwable $e) {
