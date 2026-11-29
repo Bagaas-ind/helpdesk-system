@@ -109,7 +109,7 @@ class TicketWorkflowService
         [$t, $from] = DB::transaction(function () use ($ticket, $technician, $actor) {
             $t = $this->lock($ticket);
             if ($t->tenant_id !== $actor->tenant_id) { $this->deny(); }
-            if (! in_array($t->status, [TicketStatus::OPEN, TicketStatus::REOPENED, TicketStatus::IN_PROGRESS], true)) {
+            if (! in_array($t->status, [TicketStatus::OPEN, TicketStatus::ASSIGNED, TicketStatus::REOPENED, TicketStatus::IN_PROGRESS], true)) {
                 $this->invalid();
             }
             $from = $t->status;
