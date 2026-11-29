@@ -15,7 +15,7 @@ class InvitationService
 {
     public function __construct(private AuditLogger $audit) {}
 
-    public function invite(User $admin, string $email, ?string $name): TechnicianInvitation
+    public function invite(User $admin, string $email, ?string $name, UserRole $role = UserRole::TECHNICIAN): TechnicianInvitation
     {
         $email = Str::lower(trim($email));
         if (! $admin->tenant_id) { abort(403); }
@@ -23,11 +23,11 @@ class InvitationService
             throw ValidationException::withMessages(['email' => __('messages.invitations.email_exists')]);
         }
 
-        return DB::transaction(function () use ($admin, $email, $name) {
+        return DB::transaction(function () use ($admin, $email, $name, $role) {
             // Revoke any older pending invitation for the same address.
             TechnicianInvitation::where('tenant_id', $admin->tenant_id)->where('email', $email)->whereNull('accepted_at')->whereNull('revoked_at')->update(['revoked_at' => now()]);
 
-            return $this->create($admin, $email, $name);
+            return $this->create($admin, $email, $name, $role);
         });
     }
 
@@ -42,7 +42,7 @@ class InvitationService
         return DB::transaction(function () use ($admin, $invitation) {
             $invitation->forceFill(['revoked_at' => now()])->save();
 
-            return $this->create($admin, $invitation->email, $invitation->name);
+            return $this->create($admin, $invitation->email, $invitation->name, UserRole::tryFrom($invitation->role) ?? UserRole::TECHNICIAN);
         });
     }
 
@@ -68,7 +68,9 @@ class InvitationService
             }
 
             $user = new User(['name' => $name, 'email' => $invitation->email, 'password' => $password, 'locale' => app()->getLocale()]);
-            $user->forceFill(['tenant_id' => $invitation->tenant_id, 'role' => UserRole::TECHNICIAN, 'is_active' => true, 'email_verified_at' => now()])->save();
+            $role = UserRole::tryFrom($invitation->role) ?? UserRole::TECHNICIAN;
+            if (! in_array($role, [UserRole::TECHNICIAN, UserRole::EMPLOYEE], true)) { abort(410, __('messages.invitations.invalid')); }
+            $user->forceFill(['tenant_id' => $invitation->tenant_id, 'role' => $role, 'is_active' => true, 'email_verified_at' => now()])->save();
             $invitation->forceFill(['accepted_at' => now()])->save();
             $this->audit->log('invitation.accepted', $user, $invitation, ['email' => $invitation->email]);
 
@@ -83,11 +85,12 @@ class InvitationService
         return $invitation && $invitation->isUsable() ? $invitation : null;
     }
 
-    private function create(User $admin, string $email, ?string $name): TechnicianInvitation
+    private function create(User $admin, string $email, ?string $name, UserRole $role): TechnicianInvitation
     {
         $token = Str::random(64);
         $invitation = new TechnicianInvitation([
             'email' => $email,
+            'role' => $role->value,
             'name' => $name,
             'token_hash' => TechnicianInvitation::hashToken($token),
             'invited_by_id' => $admin->id,
