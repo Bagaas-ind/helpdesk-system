@@ -8,7 +8,7 @@ return [
         'showing' => 'Showing :from–:to of :total',
     ],
     'roles' => ['admin' => 'Administrator', 'technician' => 'Technician', 'employee' => 'Employee'],
-    'statuses' => ['open' => 'Open', 'in_progress' => 'In Progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'reopened' => 'Reopened'],
+    'statuses' => ['open' => 'Open', 'assigned' => 'Assigned', 'in_progress' => 'In Progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'reopened' => 'Reopened'],
     'priorities' => ['low' => 'Low', 'medium' => 'Medium', 'high' => 'High', 'critical' => 'Critical'],
     'nav' => [
         'main' => 'Main navigation', 'menu' => 'Menu', 'dashboard' => 'Dashboard', 'tickets' => 'Tickets', 'my_tickets' => 'My Tickets',
