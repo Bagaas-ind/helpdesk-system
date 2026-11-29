@@ -5,6 +5,7 @@ namespace App\Enums;
 enum TicketStatus: string
 {
     case OPEN = 'open';
+    case ASSIGNED = 'assigned';
     case IN_PROGRESS = 'in_progress';
     case RESOLVED = 'resolved';
     case CLOSED = 'closed';
@@ -14,7 +15,8 @@ enum TicketStatus: string
     public function allowedTransitions(): array
     {
         return match ($this) {
-            self::OPEN => [self::IN_PROGRESS],
+            self::OPEN => [self::ASSIGNED],
+            self::ASSIGNED => [self::IN_PROGRESS],
             self::IN_PROGRESS => [self::RESOLVED],
             self::RESOLVED => [self::CLOSED, self::REOPENED],
             self::CLOSED => [self::REOPENED],
@@ -30,7 +32,7 @@ enum TicketStatus: string
     /** Statuses in which the ticket is still being worked on. */
     public static function active(): array
     {
-        return [self::OPEN, self::IN_PROGRESS, self::REOPENED];
+        return [self::OPEN, self::ASSIGNED, self::IN_PROGRESS, self::REOPENED];
     }
 
     public function label(): string
