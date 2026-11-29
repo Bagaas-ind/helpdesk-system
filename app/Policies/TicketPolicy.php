@@ -20,7 +20,7 @@ class TicketPolicy
 
     public function viewAny(User $user): bool
     {
-        return true; // list is always scoped with Ticket::visibleTo()
+        return $user->tenant_id !== null; // list is also scoped with Ticket::visibleTo()
     }
 
     public function view(User $user, Ticket $ticket): bool
@@ -36,7 +36,7 @@ class TicketPolicy
 
     public function create(User $user): bool
     {
-        return $user->isEmployee();
+        return $user->tenant_id !== null && $user->isEmployee();
     }
 
     public function assign(User $user, Ticket $ticket): bool
