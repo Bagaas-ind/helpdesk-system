@@ -21,8 +21,8 @@ class TicketController extends Controller
 
         return view('tickets.index', [
             'tickets' => $search->paginate($user, $request),
-            'categories' => TicketCategory::orderBy('name')->get(['id', 'name']),
-            'technicians' => $user->isAdmin() ? User::technicians()->orderBy('name')->get(['id', 'name']) : collect(),
+            'categories' => TicketCategory::where('tenant_id', $user->tenant_id)->orderBy('name')->get(['id', 'name']),
+            'technicians' => $user->isAdmin() ? User::where('tenant_id', $user->tenant_id)->technicians()->active()->orderBy('name')->get(['id', 'name']) : collect(),
         ]);
     }
 
@@ -30,7 +30,7 @@ class TicketController extends Controller
     {
         $this->authorize('create', Ticket::class);
 
-        return view('tickets.create', ['categories' => TicketCategory::where('is_active', true)->orderBy('name')->get()]);
+        return view('tickets.create', ['categories' => TicketCategory::where('tenant_id', request()->user()->tenant_id)->where('is_active', true)->orderBy('name')->get()]);
     }
 
     public function store(StoreTicketRequest $request, TicketWorkflowService $workflow): RedirectResponse
@@ -58,7 +58,7 @@ class TicketController extends Controller
             'attachments' => $attachments,
             'canViewInternal' => $internal,
             'activities' => $user->isAdmin() ? $ticket->activities()->with('actor:id,name')->limit(50)->get() : collect(),
-            'technicians' => $user->isAdmin() ? User::technicians()->active()->orderBy('name')->get(['id', 'name']) : collect(),
+            'technicians' => $user->isAdmin() ? User::where('tenant_id', $user->tenant_id)->technicians()->active()->orderBy('name')->get(['id', 'name']) : collect(),
         ]);
     }
 }
