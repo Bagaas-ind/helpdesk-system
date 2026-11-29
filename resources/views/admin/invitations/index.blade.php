@@ -4,9 +4,9 @@
 <h1 class="page-title mb-3">{{ __('messages.nav.invitations') }}</h1>
 <div class="card mb-3"><div class="card-header">{{ __('messages.invitations.invite_technician') }}</div><div class="card-body">
 <form method="POST" action="{{ route('admin.invitations.store') }}" class="row g-2">@csrf
-    <div class="col-md-4"><input name="name" value="{{ old('name') }}" class="form-control" placeholder="{{ __('validation.attributes.name') }} ({{ __('messages.common.optional') }})"></div>
+    <div class="col-md-3"><input name="name" value="{{ old('name') }}" class="form-control" placeholder="{{ __('validation.attributes.name') }} ({{ __('messages.common.optional') }})"></div>
     <div class="col-md-3"><select name="role" class="form-select" required><option value="employee">{{ __('messages.roles.employee') }}</option><option value="technician">{{ __('messages.roles.technician') }}</option></select></div>
-    <div class="col-md-4"><input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="{{ __('validation.attributes.email') }}" required><x-field-error name="email" /></div>
+    <div class="col-md-3"><input type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="{{ __('validation.attributes.email') }}" required><x-field-error name="email" /></div>
     <div class="col-md-3"><button class="btn btn-primary w-100"><i class="bi bi-send me-1"></i>{{ __('messages.invitations.send') }}</button></div>
 </form>
 @error('invitation')<div class="text-danger small mt-2">{{ $message }}</div>@enderror
