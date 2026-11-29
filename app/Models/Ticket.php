@@ -97,7 +97,7 @@ class Ticket extends Model
             return $q->whereRaw('1 = 0');
         }
 
-        $q->whereHas('reporter', fn (Builder $reporter) => $reporter->where('tenant_id', $user->tenant_id));
+        $q->where('tenant_id', $user->tenant_id);
 
         if ($user->isAdmin()) {
             return $q;
