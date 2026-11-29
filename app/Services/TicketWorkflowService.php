@@ -51,6 +51,10 @@ class TicketWorkflowService
             $this->deny();
         }
 
+        if (! $employee->tenant_id || ! \App\Models\TicketCategory::whereKey($data['category_id'])->where('tenant_id', $employee->tenant_id)->exists()) {
+            throw ValidationException::withMessages(['category_id' => __('messages.errors.invalid_category')]);
+        }
+
         $priority = TicketPriority::tryFrom($data['priority'] ?? '') ?? TicketPriority::MEDIUM;
         if (! in_array($priority, TicketPriority::employeeSelectable(), true)) {
             $priority = TicketPriority::MEDIUM;
@@ -62,6 +66,7 @@ class TicketWorkflowService
                 $ticket = new Ticket(['subject' => $data['subject'], 'description' => $data['description'], 'category_id' => $data['category_id']]);
                 $ticket->forceFill([
                     'reference' => $this->references->next(),
+                    'tenant_id' => $employee->tenant_id,
                     'user_id' => $employee->id,
                     'priority' => $priority,
                     'status' => TicketStatus::OPEN,
@@ -97,12 +102,13 @@ class TicketWorkflowService
         }
         // Target technician is also judged on current database state (role + active), never on the passed object.
         $technician = $technician->exists ? User::query()->find($technician->getKey()) : null;
-        if (! $technician || ! $technician->isTechnician() || ! $technician->is_active) {
+        if (! $technician || ! $technician->isTechnician() || ! $technician->is_active || $technician->tenant_id !== $actor->tenant_id) {
             throw ValidationException::withMessages(['technician_id' => __('messages.errors.invalid_assignment')]);
         }
 
         [$t, $from] = DB::transaction(function () use ($ticket, $technician, $actor) {
             $t = $this->lock($ticket);
+            if ($t->tenant_id !== $actor->tenant_id) { $this->deny(); }
             if (! in_array($t->status, [TicketStatus::OPEN, TicketStatus::REOPENED, TicketStatus::IN_PROGRESS], true)) {
                 $this->invalid();
             }
@@ -328,7 +334,7 @@ class TicketWorkflowService
     /** Assigned, active technician (policy: startWork / resolve). $actor must already be a fresh model. */
     private function assertAssignedTechnician(User $actor, Ticket $t): void
     {
-        if (! $actor->isTechnician() || $t->assigned_to_id !== $actor->id) {
+        if (! $actor->tenant_id || $t->tenant_id !== $actor->tenant_id || ! $actor->isTechnician() || $t->assigned_to_id !== $actor->id) {
             $this->deny();
         }
     }
@@ -337,6 +343,7 @@ class TicketWorkflowService
     private function assertOwnerOrAdmin(User $actor, Ticket $t): bool
     {
         $isOwner = $actor->isEmployee() && $t->user_id === $actor->id;
+        if (! $actor->tenant_id || $t->tenant_id !== $actor->tenant_id) { $this->deny(); }
         if (! ($isOwner || $actor->isAdmin())) {
             $this->deny();
         }
