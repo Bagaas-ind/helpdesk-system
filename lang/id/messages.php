@@ -8,7 +8,7 @@ return [
         'showing' => 'Menampilkan :from–:to dari :total',
     ],
     'roles' => ['admin' => 'Administrator', 'technician' => 'Teknisi', 'employee' => 'Karyawan'],
-    'statuses' => ['open' => 'Terbuka', 'in_progress' => 'Sedang Diproses', 'resolved' => 'Terselesaikan', 'closed' => 'Ditutup', 'reopened' => 'Dibuka Kembali'],
+    'statuses' => ['open' => 'Terbuka', 'assigned' => 'Ditugaskan', 'in_progress' => 'Sedang Diproses', 'resolved' => 'Terselesaikan', 'closed' => 'Ditutup', 'reopened' => 'Dibuka Kembali'],
     'priorities' => ['low' => 'Rendah', 'medium' => 'Sedang', 'high' => 'Tinggi', 'critical' => 'Kritis'],
     'nav' => [
         'main' => 'Navigasi utama', 'menu' => 'Menu', 'dashboard' => 'Dasbor', 'tickets' => 'Tiket', 'my_tickets' => 'Tiket Saya',
