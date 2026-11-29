@@ -25,6 +25,10 @@ class TicketPolicy
 
     public function view(User $user, Ticket $ticket): bool
     {
+        if (! $user->tenant_id || ! $ticket->reporter()->where('tenant_id', $user->tenant_id)->exists()) {
+            return false;
+        }
+
         return $user->isAdmin()
             || ($user->isEmployee() && $ticket->user_id === $user->id)
             || ($user->isTechnician() && $ticket->assigned_to_id === $user->id);
