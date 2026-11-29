@@ -41,12 +41,12 @@ class TicketPolicy
 
     public function assign(User $user, Ticket $ticket): bool
     {
-        return $user->isAdmin() && $ticket->status !== TicketStatus::CLOSED && $ticket->status !== TicketStatus::RESOLVED;
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isAdmin() && $ticket->status !== TicketStatus::CLOSED && $ticket->status !== TicketStatus::RESOLVED;
     }
 
     public function updatePriority(User $user, Ticket $ticket): bool
     {
-        return $user->isAdmin();
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isAdmin();
     }
 
     public function comment(User $user, Ticket $ticket): bool
@@ -71,7 +71,7 @@ class TicketPolicy
 
     public function startWork(User $user, Ticket $ticket): bool
     {
-        return $user->isTechnician() && $ticket->assigned_to_id === $user->id && $ticket->status === TicketStatus::REOPENED;
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isTechnician() && $ticket->assigned_to_id === $user->id && $ticket->status === TicketStatus::REOPENED;
     }
 
     public function resolve(User $user, Ticket $ticket): bool
@@ -81,13 +81,13 @@ class TicketPolicy
 
     public function confirm(User $user, Ticket $ticket): bool
     {
-        return $ticket->status === TicketStatus::RESOLVED
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $ticket->status === TicketStatus::RESOLVED
             && (($user->isEmployee() && $ticket->user_id === $user->id) || $user->isAdmin());
     }
 
     public function reopen(User $user, Ticket $ticket): bool
     {
-        return in_array($ticket->status, [TicketStatus::RESOLVED, TicketStatus::CLOSED], true)
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && in_array($ticket->status, [TicketStatus::RESOLVED, TicketStatus::CLOSED], true)
             && (($user->isEmployee() && $ticket->user_id === $user->id) || $user->isAdmin());
     }
 
