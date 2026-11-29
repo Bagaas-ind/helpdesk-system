@@ -18,7 +18,7 @@ class InvitationService
     public function invite(User $admin, string $email, ?string $name, UserRole $role = UserRole::TECHNICIAN): TechnicianInvitation
     {
         $email = Str::lower(trim($email));
-        if (! $admin->tenant_id) { abort(403); }
+        if (! $admin->tenant_id || ! in_array($role, [UserRole::TECHNICIAN, UserRole::EMPLOYEE], true)) { abort(403); }
         if (User::where('email', $email)->exists()) {
             throw ValidationException::withMessages(['email' => __('messages.invitations.email_exists')]);
         }
@@ -33,7 +33,7 @@ class InvitationService
 
     public function resend(User $admin, TechnicianInvitation $invitation): TechnicianInvitation
     {
-        if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
+        if (! $admin->tenant_id || $invitation->tenant_id !== $admin->tenant_id) { abort(404); }
         if ($invitation->accepted_at !== null) {
             throw ValidationException::withMessages(['invitation' => __('messages.invitations.already_accepted')]);
         }
@@ -60,7 +60,7 @@ class InvitationService
     {
         return DB::transaction(function () use ($plainToken, $name, $password) {
             $invitation = TechnicianInvitation::where('token_hash', TechnicianInvitation::hashToken($plainToken))->lockForUpdate()->first();
-            if (! $invitation || ! $invitation->isUsable()) {
+            if (! $invitation || ! $invitation->tenant_id || ! $invitation->isUsable()) {
                 abort(410, __('messages.invitations.invalid'));
             }
             if (User::where('email', $invitation->email)->exists()) {
