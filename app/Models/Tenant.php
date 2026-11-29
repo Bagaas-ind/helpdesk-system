@@ -10,6 +10,8 @@ class Tenant extends Model
     protected $fillable = [
         'name',
         'company_size',
+        'support_email',
+        'default_locale',
         'subdomain',
         'plan',
         'trial_ends_at',
