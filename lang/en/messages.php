@@ -95,7 +95,7 @@ return [
         'invited_by' => 'Invited by', 'expires' => 'Expires', 'empty' => 'No invitations yet.', 'hint' => 'The invitation link is valid for :hours hours and can be used once.',
         'email_exists' => 'An account with this email already exists.', 'already_accepted' => 'This invitation was already accepted.', 'invalid' => 'This invitation is invalid or has expired.',
         'mail_failed' => 'The invitation was created but the email could not be sent. Check the mail settings and use “Resend”.',
-        'accept_title' => 'Join as technician', 'accept_subtitle' => 'Set up your technician account for :email.', 'accept_button' => 'Create my account', 'welcome' => 'Welcome! Your workspace account is ready.',
+        'accept_title' => 'Join the workspace', 'accept_subtitle' => 'Create a :role account for :email.', 'accept_button' => 'Create my account', 'welcome' => 'Welcome! Your workspace account is ready.',
         'status' => ['pending' => 'Pending', 'accepted' => 'Accepted', 'revoked' => 'Revoked', 'expired' => 'Expired'],
     ],
     'categories' => ['new' => 'New category name', 'created' => 'Category created.', 'updated' => 'Category updated.', 'deleted' => 'Category deleted.', 'in_use' => 'This category has tickets and cannot be deleted. Deactivate it instead.'],
@@ -126,6 +126,6 @@ return [
     'mail' => [
         'hello' => 'Hello :name,', 'otp_subject' => ':app email verification code', 'otp_intro' => 'Use this code to verify your email address:', 'otp_expiry' => 'The code expires in :minutes minutes.', 'otp_ignore' => 'If you did not create an account, you can ignore this email.',
         'reset_subject' => ':app password reset', 'reset_intro' => 'We received a request to reset your password.', 'reset_action' => 'Reset password', 'reset_expiry' => 'This link expires in :minutes minutes.', 'reset_ignore' => 'If you did not request this, no action is needed.',
-        'invite_subject' => 'You are invited to join :app as a technician', 'invite_intro' => ':inviter invited you to join :app.', 'invite_action' => 'Accept invitation', 'invite_role' => 'Your role: :role.', 'invite_expiry' => 'This link expires on :date and can be used once.', 'invite_ignore' => 'If you were not expecting this, you can ignore this email.',
+        'invite_subject' => 'You are invited to join :app', 'invite_intro' => ':inviter invited you to join :app.', 'invite_action' => 'Accept invitation', 'invite_role' => 'Your role: :role.', 'invite_expiry' => 'This link expires on :date and can be used once.', 'invite_ignore' => 'If you were not expecting this, you can ignore this email.',
     ],
 ];
