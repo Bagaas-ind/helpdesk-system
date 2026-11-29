@@ -59,6 +59,7 @@ abstract class TestCase extends BaseTestCase
         $tech ??= $this->technician();
         $ticket = $this->makeTicket($owner);
         app(TicketWorkflowService::class)->assign($ticket, $tech, $this->admin());
+        app(TicketWorkflowService::class)->startWork($ticket->fresh(), $tech);
 
         return [$ticket->fresh(), $owner, $tech];
     }
