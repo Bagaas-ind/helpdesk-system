@@ -23,14 +23,16 @@ class ReportController extends Controller
     public function export(Request $request, AuditLogger $audit): StreamedResponse
     {
         [$from, $to] = $this->range($request);
+        $tenantId = (int) $request->user()->tenant_id;
+        abort_unless($tenantId > 0, 403);
         $audit->log('report.exported', $request->user(), null, ['from' => $from->toDateString(), 'to' => $to->toDateString()]);
 
-        return response()->streamDownload(function () use ($from, $to) {
+        return response()->streamDownload(function () use ($from, $to, $tenantId) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Reference', 'Subject', 'Category', 'Priority', 'Status', 'Reporter', 'Technician', 'Created', 'Resolved', 'Closed', 'Reopen count']);
             Ticket::with(['reporter:id,name', 'technician:id,name', 'category:id,name'])
-                ->where('tenant_id', (int) auth()->user()->tenant_id)
+                ->where('tenant_id', $tenantId)
                 ->whereBetween('created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()])->orderBy('id')
                 ->chunk(500, function ($tickets) use ($out) {
                     foreach ($tickets as $t) {
