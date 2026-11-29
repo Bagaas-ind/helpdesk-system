@@ -58,7 +58,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 });
 
 /* ----------------------------------------------- Authenticated + verified */
-Route::middleware(['auth', 'active', 'verified'])->group(function () {
+Route::middleware(['auth', 'active', 'verified', 'tenant'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
