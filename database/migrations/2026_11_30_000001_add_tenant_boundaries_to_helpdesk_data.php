@@ -74,7 +74,7 @@ return new class extends Migration
                     $newId = DB::table('ticket_categories')->insertGetId([
                         'tenant_id' => $tenantId,
                         'name' => $category->name,
-                        'slug' => $category->slug . '-tenant-' . $tenantId,
+                        'slug' => substr($category->slug, 0, 150) . '-tenant-' . $tenantId,
                         'is_active' => $category->is_active,
                         'created_at' => $category->created_at,
                         'updated_at' => $category->updated_at,
