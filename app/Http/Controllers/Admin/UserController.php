@@ -18,7 +18,7 @@ class UserController extends Controller
 {
     public function index(Request $request): View
     {
-        $users = User::query()
+        $users = User::query()->where('tenant_id', $request->user()->tenant_id)
             ->when($request->filled('q'), function ($q) use ($request) {
                 $term = Like::contains((string) $request->input('q'));
                 $q->where(fn ($w) => $w->whereRaw("name LIKE ? ESCAPE '!'", [$term])->orWhereRaw("email LIKE ? ESCAPE '!'", [$term]));
@@ -33,11 +33,15 @@ class UserController extends Controller
 
     public function edit(User $user): View
     {
+        abort_unless($user->tenant_id === request()->user()->tenant_id, 404);
+
         return view('admin.users.edit', ['target' => $user->loadCount(['reportedTickets', 'assignedTickets'])]);
     }
 
     public function update(UpdateUserRequest $request, User $user, AuditLogger $audit): RedirectResponse
     {
+        abort_unless($user->tenant_id === $request->user()->tenant_id, 404);
+
         $data = $request->validated();
         $newRole = UserRole::from($data['role']);
         $active = (bool) $data['is_active'];
@@ -45,7 +49,7 @@ class UserController extends Controller
 
         DB::transaction(function () use ($user, $data, $newRole, $active, $actor, $audit) {
             // Lock admins so two concurrent requests cannot both remove "the last" admin.
-            $adminCount = User::where('role', UserRole::ADMIN->value)->where('is_active', true)->lockForUpdate()->count();
+            $adminCount = User::where('tenant_id', $actor->tenant_id)->where('role', UserRole::ADMIN->value)->where('is_active', true)->lockForUpdate()->count();
             $removesAdmin = $user->isAdmin() && $user->is_active && ($newRole !== UserRole::ADMIN || ! $active);
 
             if ($user->is($actor) && ($newRole !== $actor->role || ! $active)) {
