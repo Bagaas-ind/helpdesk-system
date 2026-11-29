@@ -11,6 +11,19 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TicketFactory extends Factory
 {
+    public function configure(): static
+    {
+        return $this->afterMaking(function (Ticket $ticket) {
+            if (! $ticket->tenant_id && $ticket->reporter?->tenant_id) {
+                $ticket->tenant_id = $ticket->reporter->tenant_id;
+                $category = $ticket->category;
+                if ($category && $category->tenant_id !== $ticket->tenant_id) {
+                    $category->forceFill(['tenant_id' => $ticket->tenant_id])->save();
+                }
+            }
+        });
+    }
+
     protected $model = Ticket::class;
 
     public function definition(): array
