@@ -34,7 +34,6 @@ class InvitationService
     public function resend(User $admin, TechnicianInvitation $invitation): TechnicianInvitation
     {
         if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
-        if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
         if ($invitation->accepted_at !== null) {
             throw ValidationException::withMessages(['invitation' => __('messages.invitations.already_accepted')]);
         }
@@ -48,6 +47,7 @@ class InvitationService
 
     public function revoke(User $admin, TechnicianInvitation $invitation): void
     {
+        if ($invitation->tenant_id !== $admin->tenant_id) { abort(404); }
         if ($invitation->accepted_at !== null) {
             throw ValidationException::withMessages(['invitation' => __('messages.invitations.already_accepted')]);
         }
@@ -55,7 +55,7 @@ class InvitationService
         $this->audit->log('invitation.revoked', $admin, $invitation, ['email' => $invitation->email]);
     }
 
-    /** Accept an invitation: creates a verified, active TECHNICIAN account. The token is single-use. */
+    /** Accept an invitation: creates a verified, active invited team-member account. The token is single-use. */
     public function accept(string $plainToken, string $name, string $password): User
     {
         return DB::transaction(function () use ($plainToken, $name, $password) {
@@ -99,7 +99,7 @@ class InvitationService
         ]);
         $invitation->save();
 
-        Notification::route('mail', $email)->notify(new TechnicianInvitationNotification($token, $admin->name, $invitation->expires_at));
+        Notification::route('mail', $email)->notify(new TechnicianInvitationNotification($token, $admin->name, $invitation->expires_at, $role));
         $this->audit->log('invitation.sent', $admin, $invitation, ['email' => $email]);
 
         return $invitation;
