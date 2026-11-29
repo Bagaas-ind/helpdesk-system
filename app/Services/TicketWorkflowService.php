@@ -136,7 +136,7 @@ class TicketWorkflowService
         return $t;
     }
 
-    /** Assigned technician resumes a REOPENED ticket. REOPENED -> IN_PROGRESS. */
+    /** Assigned technician starts or resumes an ASSIGNED/REOPENED ticket. ASSIGNED|REOPENED -> IN_PROGRESS. */
     public function startWork(Ticket $ticket, User $actor): Ticket
     {
         $actor = $this->freshActor($actor);
