@@ -25,7 +25,7 @@ class TicketPolicy
 
     public function view(User $user, Ticket $ticket): bool
     {
-        if (! $user->tenant_id || ! $ticket->reporter()->where('tenant_id', $user->tenant_id)->exists()) {
+        if (! $user->tenant_id || $ticket->tenant_id !== $user->tenant_id || ! $ticket->reporter()->where('tenant_id', $user->tenant_id)->exists()) {
             return false;
         }
 
@@ -61,7 +61,7 @@ class TicketPolicy
 
     public function viewInternal(User $user, Ticket $ticket): bool
     {
-        return $user->isAdmin() || ($user->isTechnician() && $ticket->assigned_to_id === $user->id);
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && ($user->isAdmin() || ($user->isTechnician() && $ticket->assigned_to_id === $user->id));
     }
 
     public function upload(User $user, Ticket $ticket): bool
@@ -76,7 +76,7 @@ class TicketPolicy
 
     public function resolve(User $user, Ticket $ticket): bool
     {
-        return $user->isTechnician() && $ticket->assigned_to_id === $user->id && $ticket->status === TicketStatus::IN_PROGRESS;
+        return $user->tenant_id !== null && $ticket->tenant_id === $user->tenant_id && $user->isTechnician() && $ticket->assigned_to_id === $user->id && $ticket->status === TicketStatus::IN_PROGRESS;
     }
 
     public function confirm(User $user, Ticket $ticket): bool
