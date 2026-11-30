@@ -1,81 +1,123 @@
-# HelpDesk — SaaS Ticketing System
+<div align="center">
 
-HelpDesk adalah aplikasi helpdesk dan manajemen tiket IT berbasis Laravel. Proyek ini sedang dikembangkan menuju platform SaaS multi-perusahaan: setiap perusahaan memiliki workspace, anggota, kategori, tiket, laporan, dan pengaturan sendiri.
+# HelpDesk
 
-**Status proyek: pengembangan — sekitar 50% menuju tahap deploy. Belum siap produksi.** Persentase ini merupakan estimasi progres proyek, bukan hasil sertifikasi atau pengujian deploy.
+### SaaS IT Helpdesk & Ticketing System
 
-Antarmuka aplikasi mendukung **Bahasa Indonesia dan English** melalui pengaturan bahasa. Dokumentasi ini sengaja menggunakan satu bahasa agar informasi tidak berulang.
+Kelola permintaan bantuan IT, tim teknisi, dan proses penyelesaian tiket dalam satu workspace.
 
-## Teknologi
+**Development progress: 50% · Belum siap untuk production**
 
-- Laravel 13 · PHP 8.3+
-- MySQL / MariaDB
-- Blade · Bootstrap 5 · Bootstrap Icons
-- PHPUnit / Laravel testing
+</div>
 
-## Fitur utama
+---
 
-- Workspace perusahaan dan pengelolaan anggota berbasis peran.
-- Peran Admin, Teknisi, dan Karyawan.
-- Pembuatan tiket, prioritas, kategori, lampiran, komentar, dan catatan internal.
-- Penugasan teknisi serta riwayat aktivitas dan perubahan status.
-- Dashboard, laporan, ekspor CSV, notifikasi, profil, dan pengaturan workspace.
-- Autentikasi, validasi server-side, policy otorisasi, dan audit log.
-- Antarmuka dwibahasa (Bahasa Indonesia / English).
+## Tentang HelpDesk
+
+HelpDesk adalah aplikasi manajemen layanan IT berbasis web yang sedang dikembangkan menjadi platform SaaS multi-perusahaan. Setiap perusahaan akan memiliki workspace sendiri untuk mengelola pengguna, tiket, kategori, aktivitas, dan laporan.
+
+Aplikasi menyediakan pilihan bahasa **Bahasa Indonesia** dan **English** melalui fitur pengaturan bahasa. Dokumentasi repository ini menggunakan satu penjelasan berbahasa Indonesia tanpa mengulang isi yang sama dalam bagian terpisah.
+
+## Fitur
+
+- **Workspace perusahaan** — pengelolaan data berdasarkan tenant.
+- **Manajemen pengguna** — peran Admin, Teknisi, dan Karyawan.
+- **Ticketing** — pembuatan tiket, kategori, prioritas, lampiran, komentar, dan catatan internal.
+- **Alur kerja tiket** — penugasan teknisi, pembaruan status, penyelesaian, dan pembukaan kembali tiket.
+- **Dashboard dan laporan** — ringkasan tiket, aktivitas, laporan, dan ekspor CSV.
+- **Notifikasi** — pemberitahuan terkait aktivitas tiket.
+- **Pengaturan akun dan workspace** — profil, preferensi bahasa, dan informasi perusahaan.
+- **Kontrol akses** — validasi, policy, dan pembatasan akses berdasarkan peran serta workspace.
 
 ## Alur tiket
 
 ```text
 OPEN → ASSIGNED → IN_PROGRESS → RESOLVED → CLOSED
-                         ↑          │
-                         └─ REOPENED ←
+                         ↑
+                      REOPENED
 ```
 
-Tiket yang dibuka kembali dapat ditangani lagi melalui alur kerja teknisi. Perubahan status seharusnya dilakukan melalui layanan workflow aplikasi, bukan dengan mengubah kolom status secara langsung.
+Perubahan status mengikuti aturan workflow aplikasi dan hak akses pengguna.
 
-## Arsitektur singkat
+## Teknologi
 
-Aplikasi menggunakan pola monolit modular: Controller, Form Request, Policy, Service, Model, Event/Listener, dan Notification. Batas workspace diterapkan pada data tiket dan fitur terkait. Implementasi multi-tenant masih harus melewati pengujian integrasi menyeluruh sebelum dianggap aman untuk produksi.
+| Bagian | Teknologi |
+| --- | --- |
+| Backend | Laravel 13, PHP 8.3+ |
+| Frontend | Blade, Bootstrap 5, Bootstrap Icons |
+| Database | MySQL / MariaDB |
+| Testing | PHPUnit, Laravel Test |
 
-## Persyaratan lokal
+## Menjalankan secara lokal
 
-- PHP 8.3 atau lebih baru beserta ekstensi yang dibutuhkan Laravel dan driver database.
-- Composer 2.
-- MySQL 8+ atau MariaDB yang kompatibel.
-- Ekstensi PHP untuk database yang dipilih (misalnya `pdo_mysql`).
+**Persyaratan:** PHP 8.3+, Composer 2, MySQL atau MariaDB, serta ekstensi PHP yang dibutuhkan Laravel dan driver database.
 
-## Menjalankan aplikasi secara lokal
+1. Clone repository:
 
-1. Clone repository dan masuk ke direktori proyek.
-2. Instal dependensi: `composer install`.
-3. Salin konfigurasi: `copy .env.example .env` (Windows CMD) atau `cp .env.example .env` (Linux/macOS).
-4. Buat database kosong, lalu sesuaikan variabel `DB_*` di file `.env`.
-5. Buat application key: `php artisan key:generate`.
-6. Jalankan migrasi: `php artisan migrate`.
-7. Jalankan server lokal: `php artisan serve`.
+   ```bash
+   git clone https://github.com/Bagaas-ind/helpdesk-system.git
+   cd helpdesk-system
+   ```
 
-Jangan menjalankan seeder demo atau menggunakan kredensial pengembangan pada lingkungan produksi. Periksa konfigurasi dan seeder yang tersedia di repository sebelum menggunakannya.
+2. Instal dependency:
 
-## Pengujian dan verifikasi
+   ```bash
+   composer install
+   ```
 
-Jalankan test suite dengan `php artisan test` setelah dependensi dan konfigurasi database siap. Hasil pengujian untuk branch pengembangan ini belum diklaim lulus; migrasi, isolasi tenant, otorisasi lintas workspace, workflow tiket, notifikasi, dan ekspor laporan wajib diuji pada lingkungan yang sesuai.
+3. Buat file konfigurasi environment:
 
-## Status menuju deploy
+   **Windows CMD**
+   ```bat
+   copy .env.example .env
+   ```
 
-Pekerjaan yang masih perlu diselesaikan sebelum deploy:
+   **Linux / macOS**
+   ```bash
+   cp .env.example .env
+   ```
 
-- Menuntaskan dan menguji isolasi data antar-workspace pada seluruh endpoint, query, laporan, notifikasi, lampiran, dan ekspor.
-- Memvalidasi migrasi dari database lama serta skenario onboarding dan undangan anggota.
-- Menjalankan seluruh test suite dan memperbaiki regresi.
-- Audit UI responsif untuk desktop dan mobile, konsistensi komponen, aksesibilitas, serta state kosong/error.
-- Menyiapkan konfigurasi produksi: HTTPS, secret, SMTP, queue, scheduler, backup, logging, dan monitoring.
-- Melakukan uji staging end-to-end sebelum membuka layanan untuk pengguna.
+4. Buat database kosong dan sesuaikan konfigurasi `DB_*` pada file `.env`.
 
-**Jangan deploy ke produksi dulu.** Pull request fondasi SaaS masih dalam tahap review dan belum dinyatakan siap merge.
+5. Buat application key dan jalankan migrasi:
 
-## Kontribusi
+   ```bash
+   php artisan key:generate
+   php artisan migrate
+   ```
 
-Perubahan sebaiknya disertai test yang relevan. Jangan menghapus pembatasan otorisasi atau tenant hanya untuk membuat alur terlihat berhasil.
+6. Jalankan aplikasi:
+
+   ```bash
+   php artisan serve
+   ```
+
+Buka alamat lokal yang ditampilkan oleh Laravel. Pastikan konfigurasi email, database, dan environment sudah sesuai sebelum menguji fitur yang membutuhkannya.
+
+## Status pengembangan
+
+Proyek saat ini berada pada estimasi **50% menuju tahap deployment**. Angka tersebut merupakan perkiraan progres pengembangan, bukan hasil pengujian kesiapan produksi.
+
+Pekerjaan yang masih perlu dituntaskan:
+
+- Pengujian menyeluruh isolasi data antar-workspace.
+- Validasi seluruh alur tiket, undangan, onboarding, dan otorisasi.
+- Pengujian migrasi database serta seluruh test suite.
+- Audit tampilan desktop, tablet, dan mobile.
+- Konfigurasi production untuk HTTPS, email, queue, backup, logging, dan monitoring.
+- Pengujian end-to-end pada staging sebelum deployment.
+
+**Status: Development — Not Production Ready.** Jangan gunakan untuk operasional produksi sebelum seluruh pemeriksaan tersebut selesai.
+
+## Pengujian
+
+Setelah dependency dan database dikonfigurasi, jalankan:
+
+```bash
+php artisan test
+```
+
+Hasil test belum dinyatakan lulus untuk seluruh fitur pada branch pengembangan ini.
 
 ## Lisensi
 
