@@ -14,6 +14,7 @@
 </head>
 @php
     $u = auth()->user();
+    $workspaceName = $u->tenant?->name ?? config('app.name');
     $unread = $u->unreadNotifications()->count();
     $latest = $u->notifications()->limit(6)->get();
 @endphp
@@ -41,26 +42,26 @@
         <!-- TOPBAR -->
         <header class="hd-topbar d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">
+                <button class="btn btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="{{ __('messages.nav.menu') }}">
                     <i class="bi bi-list fs-5"></i>
                 </button>
                 <div class="d-none d-lg-block text-muted-2 small fw-semibold">
-                    {{ \App\Models\Setting::get('org_name', config('app.name')) }}
+                    {{ $workspaceName }}
                 </div>
             </div>
 
             <div class="d-flex align-items-center gap-2 gap-md-3">
                 <!-- Theme Toggle -->
-                <button type="button" class="btn btn-icon" data-theme-toggle title="Toggle theme">
+                <button type="button" class="btn btn-icon" data-theme-toggle title="Toggle theme" aria-label="Toggle theme">
                     <i class="bi bi-moon-stars" data-theme-icon></i>
                 </button>
-                
+
                 <!-- Lang Switch -->
                 <x-lang-switch />
 
-                <!-- NOTIFIKASI -->
+                <!-- Notifications -->
                 <div class="dropdown">
-                    <button class="btn btn-icon position-relative" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                    <button class="btn btn-icon position-relative" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="{{ __('messages.nav.notifications') }}">
                         <i class="bi bi-bell"></i>
                         @if ($unread)
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem; transform: translate(-30%, -30%) !important;">
@@ -96,9 +97,9 @@
                     </div>
                 </div>
 
-                <!-- PROFIL -->
+                <!-- Profile -->
                 <div class="dropdown">
-                    <button class="btn btn-light d-flex align-items-center gap-2 border-0 p-1 pe-2 rounded-pill" data-bs-toggle="dropdown">
+                    <button class="btn btn-light d-flex align-items-center gap-2 border-0 p-1 pe-2 rounded-pill" data-bs-toggle="dropdown" aria-expanded="false">
                         <span class="avatar">{{ mb_strtoupper(mb_substr($u->name, 0, 1)) }}</span>
                         <span class="d-none d-md-inline text-start lh-sm">
                             <span class="d-block fw-bold small text-navy">{{ $u->name }}</span>
@@ -120,7 +121,7 @@
             </div>
         </header>
 
-        <!-- KONTEN HALAMAN -->
+        <!-- Page content -->
         <main class="hd-content flex-grow-1">
             <x-flash />
             @yield('content')
