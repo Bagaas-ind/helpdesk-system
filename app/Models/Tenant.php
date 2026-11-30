@@ -3,13 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tenant extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'name',
         'company_size',
+        'support_email',
+        'default_locale',
         'subdomain',
         'plan',
         'trial_ends_at',

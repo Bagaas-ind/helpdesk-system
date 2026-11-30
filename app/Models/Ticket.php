@@ -16,13 +16,7 @@ class Ticket extends Model
 {
     use HasFactory, SoftDeletes;
 
-    /**
-     * Only content fields are mass-assignable. status, priority, assignee, owner,
-     * resolution data and timestamps can ONLY be changed through TicketWorkflowService.
-     */
     protected $fillable = ['subject', 'description', 'category_id'];
-
-    /** When false, any attempt to change `status` on an existing ticket throws. */
     protected static bool $statusChangesAllowed = false;
 
     protected static function booted(): void
@@ -34,7 +28,6 @@ class Ticket extends Model
         });
     }
 
-    /** Run a callback in which status changes are permitted (used only by the workflow service). */
     public static function withStatusChangesAllowed(callable $callback): mixed
     {
         $previous = static::$statusChangesAllowed;
@@ -92,11 +85,24 @@ class Ticket extends Model
         return $this->hasMany(TicketAttachment::class);
     }
 
+    /**
+     * Scope ticket visibility to the authenticated user's company.
+     *
+     * Tenant-less legacy accounts are deliberately denied access to the shared
+     * ticket pool. They must be migrated/attached to a workspace before use.
+     */
     public function scopeVisibleTo(Builder $q, User $user): Builder
     {
+        if (! $user->tenant_id) {
+            return $q->whereRaw('1 = 0');
+        }
+
+        $q->where('tenant_id', $user->tenant_id);
+
         if ($user->isAdmin()) {
             return $q;
         }
+
         if ($user->isTechnician()) {
             return $q->where('assigned_to_id', $user->id);
         }

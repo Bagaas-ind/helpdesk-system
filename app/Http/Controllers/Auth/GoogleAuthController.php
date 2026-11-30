@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\AuditLogger;
@@ -44,9 +43,9 @@ class GoogleAuthController extends Controller
         $user = User::where('google_id', $google->getId())->first() ?? User::where('email', $email)->first();
 
         if (! $user) {
-            $user = new User(['name' => $google->getName() ?: Str::before($email, '@'), 'email' => $email, 'password' => Str::random(64), 'locale' => app()->getLocale()]);
-            $user->forceFill(['role' => UserRole::EMPLOYEE, 'is_active' => true, 'google_id' => $google->getId(), 'email_verified_at' => now()])->save();
-            $audit->log('auth.registered_google', $user, $user);
+            // OAuth cannot create a tenant-less employee. Company owners must onboard through /trial,
+            // while employees and technicians must use a workspace invitation.
+            return redirect()->route('trial')->withErrors(['email' => __('messages.auth.google_workspace_required')]);
         } else {
             if (! $user->is_active) {
                 return redirect()->route('login')->withErrors(['email' => __('messages.auth.deactivated')]);
@@ -63,6 +62,10 @@ class GoogleAuthController extends Controller
                 $user->forceFill(['google_id' => $google->getId(), 'email_verified_at' => $user->email_verified_at ?? now()])->save();
                 $audit->log('auth.google_linked', $user, $user);
             }
+        }
+
+        if (! $user->tenant_id) {
+            return redirect()->route('login')->withErrors(['email' => __('messages.auth.google_workspace_required')]);
         }
 
         Auth::login($user);

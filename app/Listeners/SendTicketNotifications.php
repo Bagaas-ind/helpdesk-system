@@ -20,7 +20,7 @@ class SendTicketNotifications
 {
     public function onCreated(TicketCreated $e): void
     {
-        $this->send($this->admins(), new TicketEventNotification('created', $e->ticket, $e->ticket->reporter));
+        $this->send($this->admins($e->ticket->tenant_id), new TicketEventNotification('created', $e->ticket, $e->ticket->reporter));
     }
 
     public function onStatusChanged(TicketStatusChanged $e): void
@@ -43,7 +43,7 @@ class SendTicketNotifications
                 $this->send($this->only($t->technician, $actor), new TicketEventNotification('closed', $t, $actor));
                 break;
             case TicketStatus::REOPENED:
-                $to = $this->only($t->technician, $actor)->merge($this->admins()->reject(fn ($u) => $u->is($actor)))->unique('id');
+                $to = $this->only($t->technician, $actor)->merge($this->admins($t->tenant_id)->reject(fn ($u) => $u->is($actor)))->unique('id');
                 $this->send($to, new TicketEventNotification('reopened', $t, $actor, $e->context['reason'] ?? null));
                 break;
             case TicketStatus::IN_PROGRESS:
@@ -59,7 +59,7 @@ class SendTicketNotifications
         $t = $e->ticket->loadMissing(['reporter', 'technician']);
         if ($e->comment->is_internal_note) {
             // Internal notes are never sent to the employee.
-            $recipients = collect([$t->technician])->merge($this->admins());
+            $recipients = collect([$t->technician])->merge($this->admins($t->tenant_id));
         } else {
             $recipients = collect([$t->reporter, $t->technician]);
         }
@@ -67,9 +67,9 @@ class SendTicketNotifications
         $this->send($recipients, new TicketEventNotification($e->comment->is_internal_note ? 'internal_note' : 'comment', $t, $e->author));
     }
 
-    private function admins()
+    private function admins(int $tenantId)
     {
-        return User::active()->where('role', UserRole::ADMIN->value)->get();
+        return User::active()->where('tenant_id', $tenantId)->where('role', UserRole::ADMIN->value)->get();
     }
 
     private function only(?User $user, User $actor)

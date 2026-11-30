@@ -8,12 +8,12 @@ return [
         'showing' => 'Menampilkan :from–:to dari :total',
     ],
     'roles' => ['admin' => 'Administrator', 'technician' => 'Teknisi', 'employee' => 'Karyawan'],
-    'statuses' => ['open' => 'Terbuka', 'in_progress' => 'Sedang Diproses', 'resolved' => 'Terselesaikan', 'closed' => 'Ditutup', 'reopened' => 'Dibuka Kembali'],
+    'statuses' => ['open' => 'Terbuka', 'assigned' => 'Ditugaskan', 'in_progress' => 'Sedang Diproses', 'resolved' => 'Terselesaikan', 'closed' => 'Ditutup', 'reopened' => 'Dibuka Kembali'],
     'priorities' => ['low' => 'Rendah', 'medium' => 'Sedang', 'high' => 'Tinggi', 'critical' => 'Kritis'],
     'nav' => [
         'main' => 'Navigasi utama', 'menu' => 'Menu', 'dashboard' => 'Dasbor', 'tickets' => 'Tiket', 'my_tickets' => 'Tiket Saya',
         'assigned_tickets' => 'Tiket Ditugaskan', 'all_tickets' => 'Semua Tiket', 'new_ticket' => 'Tiket Baru',
-        'administration' => 'Administrasi', 'users' => 'Pengguna', 'invitations' => 'Undangan Teknisi', 'categories' => 'Kategori',
+        'administration' => 'Administrasi', 'users' => 'Pengguna', 'invitations' => 'Undangan Anggota', 'categories' => 'Kategori',
         'reports' => 'Laporan', 'audit_logs' => 'Log Audit', 'settings' => 'Pengaturan', 'account' => 'Akun',
         'notifications' => 'Notifikasi', 'profile' => 'Profil', 'logout' => 'Keluar', 'language' => 'Bahasa',
     ],
@@ -33,6 +33,7 @@ return [
         'registration_closed' => 'Pendaftaran saat ini ditutup.',
         'domain_not_allowed' => 'Hanya alamat email berakhiran @:domain yang dapat mendaftar.',
         'google_failed' => 'Masuk dengan Google gagal. Silakan coba lagi.', 'google_unverified' => 'Alamat email Google Anda belum terverifikasi.',
+        'google_workspace_required' => 'Akun Google ini belum terhubung ke workspace. Daftarkan perusahaan atau gunakan undangan workspace.',
     ],
     'otp' => [
         'title' => 'Verifikasi email Anda', 'subtitle' => 'Kami mengirim kode 6 digit ke :email. Masukkan kode di bawah untuk mengaktifkan akun Anda.',
@@ -91,11 +92,11 @@ return [
         'cannot_change_self' => 'Anda tidak dapat mengubah peran sendiri atau menonaktifkan diri sendiri.', 'last_admin' => 'Minimal satu administrator aktif harus tetap ada.',
     ],
     'invitations' => [
-        'invite_technician' => 'Undang teknisi', 'send' => 'Kirim undangan', 'sent' => 'Undangan terkirim.', 'revoked' => 'Undangan dicabut.', 'resend' => 'Kirim ulang', 'revoke' => 'Cabut',
+        'invite_technician' => 'Undang anggota tim', 'send' => 'Kirim undangan', 'sent' => 'Undangan terkirim.', 'revoked' => 'Undangan dicabut.', 'resend' => 'Kirim ulang', 'revoke' => 'Cabut',
         'invited_by' => 'Diundang oleh', 'expires' => 'Kedaluwarsa', 'empty' => 'Belum ada undangan.', 'hint' => 'Tautan undangan berlaku :hours jam dan hanya dapat dipakai sekali.',
         'email_exists' => 'Akun dengan email ini sudah ada.', 'already_accepted' => 'Undangan ini sudah diterima.', 'invalid' => 'Undangan ini tidak valid atau sudah kedaluwarsa.',
         'mail_failed' => 'Undangan dibuat tetapi email tidak dapat dikirim. Periksa pengaturan email lalu gunakan “Kirim ulang”.',
-        'accept_title' => 'Bergabung sebagai teknisi', 'accept_subtitle' => 'Siapkan akun teknisi Anda untuk :email.', 'accept_button' => 'Buat akun saya', 'welcome' => 'Selamat datang! Akun teknisi Anda sudah siap.',
+        'accept_title' => 'Bergabung ke workspace', 'accept_subtitle' => 'Buat akun :role untuk :email.', 'accept_button' => 'Buat akun saya', 'welcome' => 'Selamat datang! Akun workspace Anda sudah siap.',
         'status' => ['pending' => 'Menunggu', 'accepted' => 'Diterima', 'revoked' => 'Dicabut', 'expired' => 'Kedaluwarsa'],
     ],
     'categories' => ['new' => 'Nama kategori baru', 'created' => 'Kategori dibuat.', 'updated' => 'Kategori diperbarui.', 'deleted' => 'Kategori dihapus.', 'in_use' => 'Kategori ini memiliki tiket dan tidak dapat dihapus. Nonaktifkan saja.'],
@@ -126,6 +127,6 @@ return [
     'mail' => [
         'hello' => 'Halo :name,', 'otp_subject' => 'Kode verifikasi email :app', 'otp_intro' => 'Gunakan kode ini untuk memverifikasi alamat email Anda:', 'otp_expiry' => 'Kode kedaluwarsa dalam :minutes menit.', 'otp_ignore' => 'Jika Anda tidak membuat akun, abaikan email ini.',
         'reset_subject' => 'Atur ulang kata sandi :app', 'reset_intro' => 'Kami menerima permintaan untuk mengatur ulang kata sandi Anda.', 'reset_action' => 'Atur ulang kata sandi', 'reset_expiry' => 'Tautan ini kedaluwarsa dalam :minutes menit.', 'reset_ignore' => 'Jika Anda tidak memintanya, tidak perlu tindakan apa pun.',
-        'invite_subject' => 'Anda diundang bergabung di :app sebagai teknisi', 'invite_intro' => ':inviter mengundang Anda bergabung di :app sebagai teknisi IT.', 'invite_action' => 'Terima undangan', 'invite_expiry' => 'Tautan ini kedaluwarsa pada :date dan hanya dapat dipakai sekali.', 'invite_ignore' => 'Jika Anda tidak mengharapkannya, abaikan email ini.',
+        'invite_subject' => 'Anda diundang bergabung di :app', 'invite_intro' => ':inviter mengundang Anda bergabung di :app.', 'invite_action' => 'Terima undangan', 'invite_role' => 'Peran Anda: :role.', 'invite_expiry' => 'Tautan ini kedaluwarsa pada :date dan hanya dapat dipakai sekali.', 'invite_ignore' => 'Jika Anda tidak mengharapkannya, abaikan email ini.',
     ],
 ];

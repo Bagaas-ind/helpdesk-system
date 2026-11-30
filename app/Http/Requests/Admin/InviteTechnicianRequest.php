@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class InviteTechnicianRequest extends FormRequest
 {
@@ -15,6 +16,7 @@ class InviteTechnicianRequest extends FormRequest
     {
         return [
             'email' => ['required', 'string', 'email:rfc', 'max:255'],
+            'role' => ['required', Rule::in(['employee', 'technician'])],
             'name' => ['nullable', 'string', 'max:120'],
         ];
     }

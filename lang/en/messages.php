@@ -8,12 +8,12 @@ return [
         'showing' => 'Showing :from–:to of :total',
     ],
     'roles' => ['admin' => 'Administrator', 'technician' => 'Technician', 'employee' => 'Employee'],
-    'statuses' => ['open' => 'Open', 'in_progress' => 'In Progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'reopened' => 'Reopened'],
+    'statuses' => ['open' => 'Open', 'assigned' => 'Assigned', 'in_progress' => 'In Progress', 'resolved' => 'Resolved', 'closed' => 'Closed', 'reopened' => 'Reopened'],
     'priorities' => ['low' => 'Low', 'medium' => 'Medium', 'high' => 'High', 'critical' => 'Critical'],
     'nav' => [
         'main' => 'Main navigation', 'menu' => 'Menu', 'dashboard' => 'Dashboard', 'tickets' => 'Tickets', 'my_tickets' => 'My Tickets',
         'assigned_tickets' => 'Assigned Tickets', 'all_tickets' => 'All Tickets', 'new_ticket' => 'New Ticket',
-        'administration' => 'Administration', 'users' => 'Users', 'invitations' => 'Technician Invitations', 'categories' => 'Categories',
+        'administration' => 'Administration', 'users' => 'Users', 'invitations' => 'Team Invitations', 'categories' => 'Categories',
         'reports' => 'Reports', 'audit_logs' => 'Audit Logs', 'settings' => 'Settings', 'account' => 'Account',
         'notifications' => 'Notifications', 'profile' => 'Profile', 'logout' => 'Log out', 'language' => 'Language',
     ],
@@ -33,6 +33,7 @@ return [
         'registration_closed' => 'Registration is currently closed.',
         'domain_not_allowed' => 'Only email addresses ending in @:domain may register.',
         'google_failed' => 'Google sign-in failed. Please try again.', 'google_unverified' => 'Your Google email address is not verified.',
+        'google_workspace_required' => 'This Google account is not linked to a workspace. Register a company or use a workspace invitation.',
     ],
     'otp' => [
         'title' => 'Verify your email', 'subtitle' => 'We sent a 6-digit code to :email. Enter it below to activate your account.',
@@ -91,11 +92,11 @@ return [
         'cannot_change_self' => 'You cannot change your own role or deactivate yourself.', 'last_admin' => 'At least one active administrator must remain.',
     ],
     'invitations' => [
-        'invite_technician' => 'Invite technician', 'send' => 'Send invitation', 'sent' => 'Invitation sent.', 'revoked' => 'Invitation revoked.', 'resend' => 'Resend', 'revoke' => 'Revoke',
+        'invite_technician' => 'Invite team member', 'send' => 'Send invitation', 'sent' => 'Invitation sent.', 'revoked' => 'Invitation revoked.', 'resend' => 'Resend', 'revoke' => 'Revoke',
         'invited_by' => 'Invited by', 'expires' => 'Expires', 'empty' => 'No invitations yet.', 'hint' => 'The invitation link is valid for :hours hours and can be used once.',
         'email_exists' => 'An account with this email already exists.', 'already_accepted' => 'This invitation was already accepted.', 'invalid' => 'This invitation is invalid or has expired.',
         'mail_failed' => 'The invitation was created but the email could not be sent. Check the mail settings and use “Resend”.',
-        'accept_title' => 'Join as technician', 'accept_subtitle' => 'Set up your technician account for :email.', 'accept_button' => 'Create my account', 'welcome' => 'Welcome! Your technician account is ready.',
+        'accept_title' => 'Join the workspace', 'accept_subtitle' => 'Create a :role account for :email.', 'accept_button' => 'Create my account', 'welcome' => 'Welcome! Your workspace account is ready.',
         'status' => ['pending' => 'Pending', 'accepted' => 'Accepted', 'revoked' => 'Revoked', 'expired' => 'Expired'],
     ],
     'categories' => ['new' => 'New category name', 'created' => 'Category created.', 'updated' => 'Category updated.', 'deleted' => 'Category deleted.', 'in_use' => 'This category has tickets and cannot be deleted. Deactivate it instead.'],
@@ -126,6 +127,6 @@ return [
     'mail' => [
         'hello' => 'Hello :name,', 'otp_subject' => ':app email verification code', 'otp_intro' => 'Use this code to verify your email address:', 'otp_expiry' => 'The code expires in :minutes minutes.', 'otp_ignore' => 'If you did not create an account, you can ignore this email.',
         'reset_subject' => ':app password reset', 'reset_intro' => 'We received a request to reset your password.', 'reset_action' => 'Reset password', 'reset_expiry' => 'This link expires in :minutes minutes.', 'reset_ignore' => 'If you did not request this, no action is needed.',
-        'invite_subject' => 'You are invited to join :app as a technician', 'invite_intro' => ':inviter invited you to join :app as an IT technician.', 'invite_action' => 'Accept invitation', 'invite_expiry' => 'This link expires on :date and can be used once.', 'invite_ignore' => 'If you were not expecting this, you can ignore this email.',
+        'invite_subject' => 'You are invited to join :app', 'invite_intro' => ':inviter invited you to join :app.', 'invite_action' => 'Accept invitation', 'invite_role' => 'Your role: :role.', 'invite_expiry' => 'This link expires on :date and can be used once.', 'invite_ignore' => 'If you were not expecting this, you can ignore this email.',
     ],
 ];

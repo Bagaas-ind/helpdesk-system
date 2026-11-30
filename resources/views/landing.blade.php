@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', 'HelpDesk — Dukungan IT Enterprise yang Tertata')
-@section('meta_description', 'Kelola layanan IT, SLA, tiket, dan tim dukungan dalam satu platform HelpDesk multi-tenant.')
+@section('title', 'HelpDesk — Platform Manajemen Tiket IT')
+@section('meta_description', 'Kelola permintaan layanan IT, tiket, dan tim dukungan dalam satu workspace HelpDesk.')
 
 @section('body')
 <style>
@@ -66,9 +66,9 @@
         <div class="row align-items-center g-5 py-lg-5">
             <div class="col-lg-6">
                 <div class="hero-copy">
-                    <div class="hero-chip mb-4"><i class="bi bi-stars"></i> IT SERVICE MANAGEMENT, SIMPLIFIED</div>
-                    <h1 class="hero-title mb-4">Dukungan IT Enterprise yang <span>tertata dan akuntabel.</span></h1>
-                    <p class="hero-lead mb-4">Satukan permintaan layanan, tim teknis, dan pemantauan SLA dalam satu ruang kerja. Lebih sedikit pekerjaan yang terlewat, lebih banyak kendali atas kualitas layanan.</p>
+                    <div class="hero-chip mb-4"><i class="bi bi-stars"></i> IT SUPPORT, WORKFLOW TERPADU</div>
+                    <h1 class="hero-title mb-4">Manajemen dukungan IT yang <span>jelas dan terukur.</span></h1>
+                    <p class="hero-lead mb-4">Satukan permintaan bantuan, penugasan teknisi, dan komunikasi penyelesaian dalam satu ruang kerja. Setiap tiket memiliki status dan riwayat yang mudah ditelusuri.</p>
                     <div class="d-flex flex-wrap gap-3">
                         @auth
                             <a href="{{ route('dashboard') }}" class="btn btn-hd btn-lg">Buka Dashboard <i class="bi bi-arrow-right ms-2"></i></a>
@@ -78,15 +78,15 @@
                         @endauth
                     </div>
                     <div class="d-flex flex-wrap gap-4 mt-4 small text-white-50">
-                        <span><i class="bi bi-check-circle-fill text-success me-2"></i>Multi-tenant workspace</span>
-                        <span><i class="bi bi-check-circle-fill text-success me-2"></i>Audit-ready workflow</span>
+                        <span><i class="bi bi-check-circle-fill text-success me-2"></i>Workspace per perusahaan</span>
+                        <span><i class="bi bi-check-circle-fill text-success me-2"></i>Riwayat aktivitas</span>
                     </div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="product-window" aria-label="Pratinjau dashboard HelpDesk">
                     <div class="product-screen">
-                        <div class="screen-top"><i class="screen-dot"></i><i class="screen-dot"></i><i class="screen-dot"></i><span class="ms-2 small fw-semibold">HelpDesk / Overview</span><span class="ms-auto small text-secondary">● Live workspace</span></div>
+                        <div class="screen-top"><i class="screen-dot"></i><i class="screen-dot"></i><i class="screen-dot"></i><span class="ms-2 small fw-semibold">HelpDesk / Overview</span><span class="ms-auto small text-secondary">Product preview</span></div>
                         <div class="screen-body">
                             <aside class="screen-side"><div class="text-white fw-bold mb-3">HELPDESK</div><div class="active">▦ Overview</div><div>▤ Tickets</div><div>◷ SLA Monitor</div><div>♙ Team</div><div>⚙ Settings</div></aside>
                             <div class="screen-main">

@@ -11,9 +11,11 @@ use Illuminate\Support\Facades\DB;
 
 class ReportService
 {
-    public function summary(CarbonInterface $from, CarbonInterface $to): array
+    public function summary(CarbonInterface $from, CarbonInterface $to, int $tenantId): array
     {
-        $base = fn () => Ticket::query()->whereBetween('tickets.created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
+        $base = fn () => Ticket::query()
+            ->where('tickets.tenant_id', $tenantId)
+            ->whereBetween('tickets.created_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]);
 
         $byStatus = $base()->select('status', DB::raw('count(*) as c'))->groupBy('status')->pluck('c', 'status')->all();
         $byPriority = $base()->select('priority', DB::raw('count(*) as c'))->groupBy('priority')->pluck('c', 'priority')->all();
@@ -21,10 +23,10 @@ class ReportService
             ->select('ticket_categories.name', DB::raw('count(*) as c'))->groupBy('ticket_categories.name')->orderByDesc('c')->pluck('c', 'ticket_categories.name')->all();
         $perDay = $base()->select(DB::raw('date(tickets.created_at) as d'), DB::raw('count(*) as c'))->groupBy('d')->orderBy('d')->pluck('c', 'd')->all();
 
-        $workload = User::query()->where('role', UserRole::TECHNICIAN->value)
+        $workload = User::query()->where('tenant_id', $tenantId)->where('role', UserRole::TECHNICIAN->value)
             ->withCount([
-                'assignedTickets as active_count' => fn ($q) => $q->whereIn('status', array_map(fn ($s) => $s->value, TicketStatus::active())),
-                'assignedTickets as resolved_count' => fn ($q) => $q->whereIn('status', ['resolved', 'closed'])->whereBetween('resolved_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]),
+                'assignedTickets as active_count' => fn ($q) => $q->where('tenant_id', $tenantId)->whereIn('status', array_map(fn ($s) => $s->value, TicketStatus::active())),
+                'assignedTickets as resolved_count' => fn ($q) => $q->where('tenant_id', $tenantId)->whereIn('status', ['resolved', 'closed'])->whereBetween('resolved_at', [$from->copy()->startOfDay(), $to->copy()->endOfDay()]),
             ])->orderBy('name')->get(['id', 'name', 'is_active']);
 
         $resolved = $base()->whereNotNull('resolved_at')->get(['created_at', 'resolved_at']);

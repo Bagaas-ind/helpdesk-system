@@ -21,6 +21,7 @@ class DashboardController extends Controller
             'stats' => [
                 'total' => $scope()->count(),
                 'open' => $count([TicketStatus::OPEN->value, TicketStatus::REOPENED->value]),
+                'assigned' => $count(TicketStatus::ASSIGNED->value),
                 'in_progress' => $count(TicketStatus::IN_PROGRESS->value),
                 'resolved' => $count(TicketStatus::RESOLVED->value),
                 'closed' => $count(TicketStatus::CLOSED->value),
@@ -29,12 +30,12 @@ class DashboardController extends Controller
         ];
 
         if ($user->isAdmin()) {
-            $data['unassigned'] = Ticket::whereNull('assigned_to_id')->whereIn('status', ['open', 'reopened'])->with('reporter:id,name')->latest('id')->limit(6)->get();
-            $data['technicians'] = User::technicians()->active()->withCount(['assignedTickets as active_count' => fn ($q) => $q->whereIn('status', ['in_progress', 'reopened'])])->orderBy('name')->get();
-            $data['activity'] = AuditLog::with('actor:id,name')->latest('id')->limit(8)->get();
-            $data['stats']['unassigned'] = Ticket::whereNull('assigned_to_id')->whereIn('status', ['open', 'reopened'])->count();
+            $data['unassigned'] = Ticket::where('tenant_id', $user->tenant_id)->whereNull('assigned_to_id')->whereIn('status', ['open', 'reopened'])->with('reporter:id,name')->latest('id')->limit(6)->get();
+            $data['technicians'] = User::where('tenant_id', $user->tenant_id)->technicians()->active()->withCount(['assignedTickets as active_count' => fn ($q) => $q->where('tenant_id', $user->tenant_id)->whereIn('status', ['assigned', 'in_progress', 'reopened'])])->orderBy('name')->get();
+            $data['activity'] = AuditLog::whereHas('actor', fn ($q) => $q->where('tenant_id', $user->tenant_id))->with('actor:id,name')->latest('id')->limit(8)->get();
+            $data['stats']['unassigned'] = Ticket::where('tenant_id', $user->tenant_id)->whereNull('assigned_to_id')->whereIn('status', ['open', 'reopened'])->count();
         } elseif ($user->isTechnician()) {
-            $data['stats']['resolved_by_me'] = Ticket::where('assigned_to_id', $user->id)->whereIn('status', ['resolved', 'closed'])->count();
+            $data['stats']['resolved_by_me'] = Ticket::whereHas('reporter', fn ($q) => $q->where('tenant_id', $user->tenant_id))->where('assigned_to_id', $user->id)->whereIn('status', ['resolved', 'closed'])->count();
             $data['queue'] = $scope()->whereIn('status', ['in_progress', 'reopened'])->with('reporter:id,name')->latest('updated_at')->limit(6)->get();
         } else {
             $data['awaiting'] = $scope()->where('status', TicketStatus::RESOLVED->value)->latest('id')->limit(6)->get();

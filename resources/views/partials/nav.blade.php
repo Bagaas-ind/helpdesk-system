@@ -5,7 +5,7 @@
 <!-- Brand / Logo -->
 <a href="{{ route('dashboard') }}" class="brand text-decoration-none">
     <span class="logo"><i class="bi bi-headset"></i></span>
-    <span>{{ config('app.name') }}</span>
+    <span>{{ $u->tenant?->name ?? config('app.name') }}</span>
 </a>
 
 <!-- Menu Navigasi -->
