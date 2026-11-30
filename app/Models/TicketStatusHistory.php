@@ -3,11 +3,14 @@
 namespace App\Models;
 
 use App\Enums\TicketStatus;
+use App\Traits\FillsTenantId;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TicketStatusHistory extends Model
 {
+    use FillsTenantId;
+
     public $timestamps = false;
 
     protected $guarded = ['id'];

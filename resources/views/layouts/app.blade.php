@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 @php
@@ -44,8 +44,8 @@
                 <button class="btn btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">
                     <i class="bi bi-list fs-5"></i>
                 </button>
-                <div class="d-none d-lg-block text-muted-2 small fw-semibold">
-                    {{ \App\Models\Setting::get('org_name', config('app.name')) }}
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                    <span class="hd-org-chip"><i class="bi bi-building me-1"></i>{{ \App\Models\Setting::get('org_name', config('app.name')) }}</span>
                 </div>
             </div>
 
@@ -68,7 +68,7 @@
                             </span>
                         @endif
                     </button>
-                    <div class="dropdown-menu dropdown-menu-end p-0" style="width:340px; max-width:92vw;">
+                    <div class="dropdown-menu dropdown-menu-end p-0 notification-panel">
                         <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
                             <strong class="small fw-bold">{{ __('messages.nav.notifications') }}</strong>
                             @if ($unread)
@@ -82,7 +82,7 @@
                             @forelse ($latest as $n)
                                 <form method="POST" action="{{ route('notifications.read', $n->id) }}">
                                     @csrf
-                                    <button class="dropdown-item py-2 text-wrap border-bottom {{ $n->read_at ? '' : 'bg-light fw-semibold' }}">
+                                    <button class="dropdown-item py-2 text-wrap border-bottom {{ $n->read_at ? '' : 'notification-unread fw-semibold' }}">
                                         <div class="small text-navy mb-1">{{ __('messages.notify.'.($n->data['event'] ?? 'comment').'.title') }} · {{ $n->data['reference'] ?? '' }}</div>
                                         <div class="small text-muted-2 text-truncate">{{ $n->data['subject'] ?? '' }}</div>
                                         <div class="text-muted-2 mt-1" style="font-size:.7rem;"><i class="bi bi-clock me-1"></i>{{ $n->created_at->diffForHumans() }}</div>
@@ -98,7 +98,7 @@
 
                 <!-- PROFIL -->
                 <div class="dropdown">
-                    <button class="btn btn-light d-flex align-items-center gap-2 border-0 p-1 pe-2 rounded-pill" data-bs-toggle="dropdown">
+                    <button class="btn btn-light profile-trigger d-flex align-items-center gap-2 border-0 p-1 pe-2 rounded-pill" data-bs-toggle="dropdown">
                         <span class="avatar">{{ mb_strtoupper(mb_substr($u->name, 0, 1)) }}</span>
                         <span class="d-none d-md-inline text-start lh-sm">
                             <span class="d-block fw-bold small text-navy">{{ $u->name }}</span>
@@ -128,7 +128,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

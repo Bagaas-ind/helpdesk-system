@@ -15,17 +15,17 @@
 <div class="row g-3 mb-4">
     @php
         $cards = [
-            ['total', 'bi-ticket-detailed', __('messages.dashboard.total')],
-            ['open', 'bi-inbox', __('messages.dashboard.open')],
-            ['in_progress', 'bi-gear-wide-connected', __('messages.statuses.in_progress')],
-            ['resolved', 'bi-check2-circle', __('messages.statuses.resolved')],
-            ['closed', 'bi-archive', __('messages.statuses.closed')],
+            ['total', 'bi-ticket-detailed', __('messages.dashboard.total'), ''],
+            ['open', 'bi-inbox', __('messages.dashboard.open'), 'is-info'],
+            ['in_progress', 'bi-gear-wide-connected', __('messages.statuses.in_progress'), 'is-warning'],
+            ['resolved', 'bi-check2-circle', __('messages.statuses.resolved'), 'is-success'],
+            ['closed', 'bi-archive', __('messages.statuses.closed'), 'is-neutral'],
         ];
-        if ($u->isAdmin()) { $cards[] = ['unassigned', 'bi-person-exclamation', __('messages.dashboard.unassigned')]; }
-        if ($u->isTechnician()) { $cards[] = ['resolved_by_me', 'bi-trophy', __('messages.dashboard.resolved_by_me')]; }
+        if ($u->isAdmin()) { $cards[] = ['unassigned', 'bi-person-exclamation', __('messages.dashboard.unassigned'), 'is-danger']; }
+        if ($u->isTechnician()) { $cards[] = ['resolved_by_me', 'bi-trophy', __('messages.dashboard.resolved_by_me'), 'is-success']; }
     @endphp
-    @foreach ($cards as [$key, $icon, $label])
-        <div class="col-6 col-md-4 col-xl"><div class="card stat-card"><div class="icon"><i class="bi {{ $icon }}"></i></div><div><div class="num">{{ $stats[$key] ?? 0 }}</div><div class="lbl">{{ $label }}</div></div></div></div>
+    @foreach ($cards as [$key, $icon, $label, $tone])
+        <div class="col-6 col-md-4 col-xl"><div class="card stat-card {{ $tone }}"><div class="icon"><i class="bi {{ $icon }}"></i></div><div><div class="num">{{ $stats[$key] ?? 0 }}</div><div class="lbl">{{ $label }}</div></div></div></div>
     @endforeach
 </div>
 

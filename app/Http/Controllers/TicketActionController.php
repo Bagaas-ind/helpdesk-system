@@ -90,7 +90,8 @@ class TicketActionController extends Controller
 
         $path = $attachment->path;
         abort_if(str_contains($path, '..') || ! str_starts_with($path, 'tickets/'.$ticket->id.'/'), 404); // path traversal guard
-        $disk = Storage::disk($attachment->disk);
+        // Disk is pinned to the configured uploads disk, never taken from the DB row.
+        $disk = Storage::disk((string) config('helpdesk.uploads.disk'));
         abort_unless($disk->exists($path), 404);
 
         return $disk->download($path, $attachment->original_name, [

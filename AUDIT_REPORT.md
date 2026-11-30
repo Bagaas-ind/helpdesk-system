@@ -233,3 +233,16 @@ This patch closes the remaining HTTP authorization-order gap identified in `Assi
 - `php -l` across all 170 PHP files: 170 passed, 0 syntax errors.
 - Laravel feature tests: NOT RUN. The ZIP does not include `vendor/`, and Composer is not installed in this environment. Do not interpret syntax checks as passing application tests.
 - The earlier 154-test / 1,268-assertion results in the historical report refer to a previous build and do not include this patch or the later Phase 1 tests.
+
+# Post-audit remediation — 2026-11-30
+
+Executed locally (PHP 8.3.36, XAMPP). Full feature suite: **261 passed (1989 assertions)**.
+
+Closed outstanding findings:
+| Finding | Resolution |
+|---|---|
+| D (Low) — download resolved the disk from the `ticket_attachments.disk` DB column | `TicketActionController::download` now pins the disk to `config('helpdesk.uploads.disk')` |
+| B (Low) — soft-deleted tickets left their uploaded files in storage forever | `PruneStaleRecords` now purges tickets soft-deleted > 90 days: attachment files are removed from the uploads disk (best-effort, failures reported not thrown), then the ticket is force-deleted with child rows cascading via foreign keys |
+| E (Low) — listener exception after commit surfaced as HTTP 500 | Verified already handled: every `Notification::send()` in `SendTicketNotifications` is wrapped in `try/catch (Throwable)` with reporting |
+
+Confirmed already-fixed findings (verified in source, backed by the passing suite): P1/P2/P3 service & attachment reliability work, the authorization-before-validation corrections, and issues J, K, L. Still intentionally open (design trade-offs, documented above): A, C, F, G, H, I, M, N.

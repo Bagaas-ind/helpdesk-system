@@ -2,7 +2,21 @@
 
 **Date:** 2026-11-29 · **Base:** previous `HelpDesk-System-Phase1-Final.zip` · **Scope of this round:** `ResolveTicketRequest`, `ReopenTicketRequest`, `CommentRequest` now authorize through `TicketPolicy` in `authorize()` (before input validation) + real-HTTP regression tests + docs + release packaging. Nothing else.
 
-## ⚠️ READ FIRST — nothing in Phase 1 has been executed
+## Verification round — 2026-11-30 (Windows/XAMPP, PHP 8.3.36, Composer 2.10.3)
+
+Executed in order, all green:
+- `composer install` — OK (vendor resolved from existing lock; only Packagist *metadata* lookup failed offline, no dependency errors). `composer validate --strict` OK. `composer check-platform-reqs`: all success. `composer audit`: no advisories.
+- `php -l` across `app/database/routes/config/tests`: 0 errors.
+- `php artisan migrate:fresh --seed --force` on throw-away MySQL DB `helpdesk_verify`: OK.
+- Full suite `php artisan test`: **261 passed, 1989 assertions, 0 failures** (~25 s, SQLite :memory:).
+- Targeted: `HttpAuthorizationTest` + `AssignmentPriorityHttpAuthorizationTest`: 23 passed (237 assertions).
+
+Error found and FIXED this round (blocked seeder + all tenant-domain inserts):
+- Multi-tenant migration added NOT NULL `tenant_id` to `ticket_categories, ticket_sequences, tickets, ticket_comments, ticket_status_histories, ticket_activities, ticket_attachments, technician_invitations, settings`, but **nothing populated it** (trait `BelongsToTenant` unused, seeder/factories/services unaware) → `Field 'tenant_id' doesn't have a default value`, 184 tests failing.
+- Fix: new `app/Support/Tenancy.php` (lazy "default" tenant + current-tenant resolver) and trait `app/Traits/FillsTenantId.php` (auto-stamps `tenant_id` on `creating`, respecting explicit values) wired into `User, Ticket, TicketCategory, TicketComment, TicketStatusHistory, TicketActivity, TicketAttachment, TechnicianInvitation, Setting`. `TicketReferenceGenerator` now scopes the per-year sequence to `tenant_id` (compound PK `tenant_id, year`).
+- Minor: migration filename `0000_12_31_235959_create_tenants_table.php.php` has a doubled extension — harmless (executes fine), left untouched to preserve already-recorded migration names on existing databases.
+
+
 
 The working environment has **no PHP, no Composer and no network access** (`php: not found`, `composer: not found`,
 `apt-get`/Packagist unreachable; re-checked in this round: `which php composer` empty, `apt-get install php-cli` → "Unable to locate package", `pip download` → DNS resolution failure). Therefore:

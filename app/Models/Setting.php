@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\FillsTenantId;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
+    use FillsTenantId;
+
     public $timestamps = false;
 
     public $incrementing = false;

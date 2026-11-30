@@ -5,10 +5,10 @@
 
 @section('body')
 <style>
-    .hero-shell{position:relative;overflow:hidden;isolation:isolate;background:#111323;color:#fff;min-height:690px}
+    .hero-shell{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(150deg,#151322 0%,#1c1830 55%,#241c44 100%);color:#fff;min-height:690px}
     .hero-shell:before,.hero-shell:after{content:"";position:absolute;z-index:-1;pointer-events:none;filter:blur(2px)}
-    .hero-shell:before{width:760px;height:760px;right:-120px;top:-250px;background:radial-gradient(circle,rgba(118,85,217,.55),transparent 66%)}
-    .hero-shell:after{width:620px;height:620px;left:-260px;bottom:-380px;background:radial-gradient(circle,rgba(40,125,190,.32),transparent 68%)}
+    .hero-shell:before{width:760px;height:760px;right:-120px;top:-250px;background:radial-gradient(circle,rgba(118,85,217,.5),transparent 66%)}
+    .hero-shell:after{width:620px;height:620px;left:-260px;bottom:-380px;background:radial-gradient(circle,rgba(14,165,164,.22),transparent 68%)}
     .hero-grid{position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
     .hero-copy{max-width:680px}.hero-title{font-size:clamp(2.8rem,6vw,5.35rem);line-height:1.04;font-weight:800;letter-spacing:-.065em}
     .hero-title span{color:#b8a6ff}.hero-lead{max-width:590px;color:#c3c6d6;font-size:1.12rem;line-height:1.8}
@@ -24,13 +24,14 @@
     .screen-table{margin-top:12px;background:#fff;border:1px solid #ececf2;border-radius:9px;padding:12px}.screen-row{display:flex;justify-content:space-between;border-bottom:1px solid #f0f0f4;padding:9px 0;font-size:9px}.screen-row:last-child{border:0}
     .status-pill{padding:4px 7px;border-radius:20px;background:#e9f8ef;color:#27834d;font-size:8px}
     .section-eyebrow{color:var(--hd-primary);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:.75rem}
-    .feature-card{height:100%;padding:28px;border:1px solid var(--bs-border-color);border-radius:18px;background:var(--bs-body-bg);transition:transform .25s,border-color .25s,box-shadow .25s}
-    .feature-card:hover{transform:translateY(-6px);border-color:#7655d966;box-shadow:0 18px 45px #25213a12}
-    .feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#7655d91a;color:#7655d9;font-size:1.35rem}
-    .solution-band{background:linear-gradient(120deg,#211d3a,#302456 58%,#1e334c);color:#fff;border-radius:24px;overflow:hidden;position:relative}
+    .feature-card{height:100%;padding:28px;border:1px solid var(--bs-border-color);border-radius:18px;background:var(--hd-surface);box-shadow:0 2px 6px rgba(24,20,46,.04);transition:transform .25s,border-color .25s,box-shadow .25s}
+    .feature-card:hover{transform:translateY(-6px);border-color:#6d4fd666;box-shadow:0 18px 45px #25213a14}
+    .feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#6d4fd61a,#6d4fd608);color:var(--hd-primary);font-size:1.35rem;box-shadow:inset 0 0 0 1px rgba(109,79,214,.14)}
+    .solution-band{background:linear-gradient(120deg,#221e3c,#302456 58%,#1e334c);color:#fff;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 24px 60px -20px rgba(40,32,72,.5)}
     .solution-band:after{content:"";position:absolute;width:360px;height:360px;right:-100px;top:-180px;border-radius:50%;background:#9c7aff33;filter:blur(5px)}
-    .pricing-card{border:1px solid var(--bs-border-color);border-radius:20px;padding:30px;background:var(--bs-body-bg)}
-    .pricing-card.featured{border:2px solid #7655d9;box-shadow:0 18px 50px #7655d91c}
+    .pricing-card{border:1px solid var(--bs-border-color);border-radius:20px;padding:30px;background:var(--hd-surface);box-shadow:0 2px 6px rgba(24,20,46,.04)}
+    .pricing-card.featured{border:2px solid var(--hd-primary);box-shadow:0 18px 50px #6d4fd61f}
+    .btn-glass{--bs-btn-color:#fff;--bs-btn-border-color:#ffffff33;--bs-btn-hover-bg:#ffffff14;--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:#ffffff59;--bs-btn-border-radius:12px;--bs-btn-padding-x:1.35rem;--bs-btn-padding-y:.72rem;font-weight:700;backdrop-filter:blur(8px);background:rgba(255,255,255,.08)}
     @media(max-width:991px){.hero-shell{min-height:auto}.product-window{transform:none;margin:3rem 0 0}.hero-section{padding-top:5rem!important;padding-bottom:5rem!important}}
     @media(max-width:575px){.screen-body{grid-template-columns:70px 1fr}.screen-main{padding:10px}.screen-kpi{padding:8px}.screen-kpi b{font-size:15px}.product-screen{min-height:270px}}
 </style>
@@ -74,7 +75,7 @@
                             <a href="{{ route('dashboard') }}" class="btn btn-hd btn-lg">Buka Dashboard <i class="bi bi-arrow-right ms-2"></i></a>
                         @else
                             <a href="{{ route('trial') }}" class="btn btn-hd btn-lg">Mulai uji coba gratis <i class="bi bi-arrow-right ms-2"></i></a>
-                            <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg rounded-3 px-4">Masuk ke akun</a>
+                            <a href="{{ route('login') }}" class="btn btn-glass btn-lg px-4">Masuk ke akun</a>
                         @endauth
                     </div>
                     <div class="d-flex flex-wrap gap-4 mt-4 small text-white-50">
@@ -132,7 +133,7 @@
     <section id="harga" class="py-5">
         <div class="container py-lg-4">
             <div class="text-center mb-5" data-reveal><div class="section-eyebrow mb-3">Mulai dengan sederhana</div><h2 class="display-6 fw-bold">Coba sebelum berkomitmen.</h2><p class="text-secondary">Evaluasi alur kerja HelpDesk melalui masa uji coba.</p></div>
-            <div class="row justify-content-center"><div class="col-md-8 col-lg-5" data-reveal><div class="pricing-card featured"><span class="badge rounded-pill mb-3" style="background:#7655d91a;color:#7655d9">TRIAL</span><h3 class="h4 fw-bold">Uji Coba 14 Hari</h3><p class="text-secondary">Rasakan pengalaman mengelola dukungan IT dalam workspace Anda sendiri.</p><ul class="list-unstyled my-4"><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Workspace perusahaan tersendiri</li><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Pengelolaan tiket dan tim</li><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Pemantauan aktivitas</li></ul><a href="{{ route('trial') }}" class="btn btn-hd w-100">Mulai uji coba gratis <i class="bi bi-arrow-right ms-2"></i></a></div></div></div>
+            <div class="row justify-content-center"><div class="col-md-8 col-lg-5" data-reveal><div class="pricing-card featured"><span class="badge rounded-pill mb-3" style="background:#6d4fd61a;color:var(--hd-primary)">TRIAL</span><h3 class="h4 fw-bold">Uji Coba 14 Hari</h3><p class="text-secondary">Rasakan pengalaman mengelola dukungan IT dalam workspace Anda sendiri.</p><ul class="list-unstyled my-4"><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Workspace perusahaan tersendiri</li><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Pengelolaan tiket dan tim</li><li class="mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Pemantauan aktivitas</li></ul><a href="{{ route('trial') }}" class="btn btn-hd w-100">Mulai uji coba gratis <i class="bi bi-arrow-right ms-2"></i></a></div></div></div>
         </div>
     </section>
 </main>
